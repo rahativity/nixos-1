@@ -16,6 +16,9 @@ in {
       defaultApplications = {
         # Default browser MIME handlers are managed by programs.zen-browser.setAsDefaultBrowser.
 
+        "application/pdf" = ["okular.desktop"];
+        "application/x-pdf" = ["okular.desktop"];
+
         "text/plain" = ["nvim.desktop"];
         "text/markdown" = ["nvim.desktop"];
         "application/json" = ["nvim.desktop"];

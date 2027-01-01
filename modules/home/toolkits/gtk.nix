@@ -20,7 +20,7 @@ in {
 
     font = {
       name = dsFont;
-      size = 10;
+      size = 12;
       package = fontPkg;
     };
 

@@ -383,7 +383,7 @@
       assert(state.config.input.touchpad.tap_to_click == true, "touchpad.tap_to_click must be true")
       assert(state.config.input.touchpad.disable_while_typing == true, "touchpad.disable_while_typing must be true")
       assert(state.config.input.touchpad.clickfinger_behavior == true, "touchpad.clickfinger_behavior must be true")
-      assert(state.config.input.touchpad.scroll_factor == 1.1, "touchpad.scroll_factor must be 1.1")
+      assert(state.config.input.touchpad.scroll_factor == 1.0, "touchpad.scroll_factor must be 1.0")
       local found_touchpad_devices = {}
       for _, d in ipairs(state.devices) do
         if d.sensitivity == 0.5 then
@@ -475,14 +475,15 @@
       "SUPER+SPACE", "SHIFT+SUPER+SPACE",
       "ALT+TAB", "ALT+SUPER+G",
       "PRINT", "SUPER+S", "ALT+SUPER+S", "SHIFT+SUPER+S", "CTRL+SUPER+S", "SHIFT+SUPER+Z", "SHIFT+SUPER+A", "SHIFT+SUPER+O", "CTRL+SUPER+R",
-      "SUPER+RETURN", "SUPER+B", "SUPER+F", "SUPER+Y", "ALT+SUPER+Z", "SHIFT+SUPER+D", "SUPER+O", "SUPER+G", "SUPER+T",
+      "SUPER+RETURN", "SUPER+B", "SUPER+F", "SUPER+Y", "CTRL+SUPER+Z", "CTRL+SUPER+C", "SHIFT+SUPER+D", "SUPER+O", "SUPER+G", "SUPER+T",
       "ALT+SUPER+0", "SHIFT+SUPER+R", "ALT+SUPER+P", "ALT+SUPER+R", "SHIFT+SUPER+C",
       "CTRL+SUPER+L", "ALT+SPACE", "SHIFT+SUPER+RETURN",
       "SUPER+ESCAPE", "CTRL+SUPER+V", "SUPER+E", "SUPER+TAB",
       "SUPER+C", "SUPER+M", "SHIFT+SUPER+N", "SHIFT+SUPER+W",
       "CTRL+SUPER+W", "CTRL+SUPER+I", "CTRL+SUPER+K", "CTRL+SUPER+COMMA",
-      "SUPER+P", "SHIFT+SUPER+P", "XF86DISPLAY", "SUPER+BACKSLASH", "CTRL+SUPER+Z", "CTRL+SHIFT+SUPER+Z", "ALT+CTRL+SUPER+Z",
-      "SUPER+Z", "CTRL+SUPER+P", "CTRL+SUPER+C", "SUPER+U", "SUPER+R",
+      "SUPER+P", "SHIFT+SUPER+P", "XF86DISPLAY", "SUPER+BACKSLASH", "ALT+SUPER+1", "ALT+SUPER+2", "ALT+SUPER+3",
+      "ALT+SUPER+Z", "ALT+SHIFT+SUPER+Z", "ALT+CTRL+SUPER+Z",
+      "SUPER+Z", "CTRL+SUPER+P", "ALT+SUPER+V", "SUPER+U", "SUPER+R",
       "SUPER+BRACKETLEFT", "SUPER+BRACKETRIGHT", "ALT+SUPER+BRACKETLEFT", "ALT+SUPER+BRACKETRIGHT",
       "SUPER+GRAVE", "SHIFT+SUPER+GRAVE",
       "ALT+CTRL+SUPER+H", "ALT+CTRL+SUPER+L", "CTRL+SHIFT+SUPER+H", "CTRL+SHIFT+SUPER+L",
@@ -587,18 +588,18 @@
     end
     assert(rev_has_bottom and rev_has_prev and not rev_has_top, "ALT+SHIFT+TAB must dispatch alter_zorder(bottom) + cycle_next(prev) without bring_to_top")
 
-    -- Verify zoom binds (SUPER+CTRL+Z, SUPER+CTRL+SHIFT+Z, and SUPER+CTRL+ALT+Z)
+    -- Verify zoom binds (SUPER+ALT+Z, SUPER+ALT+SHIFT+Z, and SUPER+CTRL+ALT+Z)
     state.config.cursor.zoom_factor = 1
-    bind_fns["CTRL+SUPER+Z"]()
-    assert(state.config.cursor.zoom_factor == 2, "SUPER+CTRL+Z must increment cursor.zoom_factor")
-    for _ = 1, 5 do bind_fns["CTRL+SUPER+Z"]() end
-    assert(state.config.cursor.zoom_factor == 4, "SUPER+CTRL+Z must clamp cursor.zoom_factor at 4")
-    bind_fns["CTRL+SHIFT+SUPER+Z"]()
-    assert(state.config.cursor.zoom_factor == 3, "SUPER+CTRL+SHIFT+Z must decrement cursor.zoom_factor")
+    bind_fns["ALT+SUPER+Z"]()
+    assert(state.config.cursor.zoom_factor == 2, "SUPER+ALT+Z must increment cursor.zoom_factor")
+    for _ = 1, 5 do bind_fns["ALT+SUPER+Z"]() end
+    assert(state.config.cursor.zoom_factor == 4, "SUPER+ALT+Z must clamp cursor.zoom_factor at 4")
+    bind_fns["ALT+SHIFT+SUPER+Z"]()
+    assert(state.config.cursor.zoom_factor == 3, "SUPER+ALT+SHIFT+Z must decrement cursor.zoom_factor")
     bind_fns["ALT+CTRL+SUPER+Z"]()
     assert(state.config.cursor.zoom_factor == 1, "SUPER+CTRL+ALT+Z must reset cursor.zoom_factor to 1")
-    bind_fns["CTRL+SHIFT+SUPER+Z"]()
-    assert(state.config.cursor.zoom_factor == 1, "SUPER+CTRL+SHIFT+Z must clamp cursor.zoom_factor at 1")
+    bind_fns["ALT+SHIFT+SUPER+Z"]()
+    assert(state.config.cursor.zoom_factor == 1, "SUPER+ALT+SHIFT+Z must clamp cursor.zoom_factor at 1")
 
     -- Verify gaps toggle (SUPER+SHIFT+BACKSPACE)
     local orig_gaps_in = state.config.general.gaps_in

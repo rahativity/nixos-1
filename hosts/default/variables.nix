@@ -151,6 +151,7 @@
   monitors = ["eDP-1, 1920x1200@60, 0x0, 1.20"];
   keyboardLayout = "us";
   keyboardVariant = "";
+  keyboardOptions = "";
 
   hyprBlurEnable = false;
   hyprShadowEnable = false;

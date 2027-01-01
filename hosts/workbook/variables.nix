@@ -53,13 +53,13 @@
   # ── Top Bar (strictly declarative) ──────────────────────────────────────────
   bar = {
     # Layout & Geometry
-    height = 38;
+    height = 28;
     clock24h = false;
     topMargin = 0;
     sideMargin = 4;
-    spacing = 3;
+    spacing = 4;
     contentScale = 1.0; # 0.75 – 1.5
-    popupGap = 8;
+    popupGap = 4;
 
     # Grouping & Styles (read-only at runtime)
     joinedGroups = [
@@ -151,16 +151,17 @@
   monitors = ["eDP-1, 1920x1200@60, 0x0, 1.20"];
   keyboardLayout = "us";
   keyboardVariant = "";
+  keyboardOptions = "grp:alt_caps_toggle,caps:super";
 
-  hyprBlurEnable = false;
-  hyprShadowEnable = false;
+  hyprBlurEnable = true;
+  hyprShadowEnable = true;
   hyprAnimationsEnable = true;
   hyprTouchpadEnable = true;
 
-  hyprGapsIn = 4;
-  hyprGapsOut = 4;
+  hyprGapsIn = 2;
+  hyprGapsOut = 0;
   hyprBorderSize = 0;
-  hyprRounding = 12;
+  hyprRounding = 10;
 
   # ── Services ────────────────────────────────────────────────────────────────
   hotspotEnable = false;
@@ -171,8 +172,8 @@
   modemManagerEnable = false;
   crashWatchEnable = false;
   avahiEnable = false;
-  gvfsEnable = false;
-  udisks2Enable = false;
+  gvfsEnable = true;
+  udisks2Enable = true;
   smartdEnable = false;
   printingEnable = false;
   steamEnable = false;

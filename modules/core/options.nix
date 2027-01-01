@@ -56,6 +56,12 @@
         default = "";
         description = "XKB keyboard variant(s) passed to Hyprland input.kb_variant.";
       };
+
+      keyboardOptions = lib.mkOption {
+        type = lib.types.str;
+        default = "";
+        description = "XKB keyboard option(s) passed to Hyprland input.kb_options (e.g. grp:alt_caps_toggle,caps:super).";
+      };
     };
 
     theme = {

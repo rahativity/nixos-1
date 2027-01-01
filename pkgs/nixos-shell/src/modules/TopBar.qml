@@ -528,7 +528,7 @@ PanelWindow {
               textFormat: Text.PlainText
               color: barWindow.centerFg
               font.family: Style.fontFamily
-              font.pixelSize: 12
+              font.pixelSize: Style.fontSizeBody
               font.weight: Font.Medium
               font.features: Style.tabularNums
 
@@ -552,7 +552,7 @@ PanelWindow {
                 textFormat: Text.PlainText
                 color: Theme.fgPrimary
                 font.family: Style.fontFamily
-                font.pixelSize: 12
+                font.pixelSize: Style.fontSizeBody
                 font.weight: Font.Bold
                 font.features: Style.tabularNums
               }
@@ -591,7 +591,7 @@ PanelWindow {
               textFormat: Text.PlainText
               color: barWindow.centerFg
               font.family: Style.fontFamily
-              font.pixelSize: 12
+              font.pixelSize: Style.fontSizeBody
               font.weight: Font.Bold
               font.features: Style.tabularNums
 

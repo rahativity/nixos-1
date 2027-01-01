@@ -85,6 +85,7 @@ in {
       monitors = vars.monitors;
       keyboardLayout = vars.keyboardLayout;
       keyboardVariant = vars.keyboardVariant;
+      keyboardOptions = vars.keyboardOptions or "";
       blur.enable = vars.hyprBlurEnable;
       shadow.enable = vars.hyprShadowEnable;
       animations.enable = vars.hyprAnimationsEnable;

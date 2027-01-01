@@ -26,8 +26,8 @@ in {
         style = "Fusion";
       };
       Fonts = {
-        fixed = "JetBrainsMono Nerd Font,11";
-        general = "${dsFont},10";
+        fixed = "JetBrainsMono Nerd Font,12";
+        general = "${dsFont},12";
       };
     };
   };

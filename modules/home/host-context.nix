@@ -95,6 +95,7 @@ in {
       rounding = hypr.rounding or 12;
       keyboardLayout = hypr.keyboardLayout or "us";
       keyboardVariant = hypr.keyboardVariant or "";
+      keyboardOptions = hypr.keyboardOptions or "";
     };
 
     services = {

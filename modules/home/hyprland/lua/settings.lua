@@ -64,7 +64,17 @@ end
 
 local kb_layout = cfg.keyboardLayout or "us"
 local kb_variant = cfg.keyboardVariant or ""
-local kb_options = ""
+local kb_options = trim(cfg.keyboardOptions or "")
+
+local function append_kb_option(opts, opt)
+  if opts == "" then
+    return opt
+  end
+  if opts:find("grp:", 1, true) and opt:find("^grp:") then
+    return opts
+  end
+  return opts .. "," .. opt
+end
 
 if is_non_latin(kb_layout:match("^[^,]*"), kb_variant:match("^[^,]*")) then
   local layouts, variants = {}, {}
@@ -92,10 +102,10 @@ if is_non_latin(kb_layout:match("^[^,]*"), kb_variant:match("^[^,]*")) then
   table.insert(variants, 1, us_variant)
   kb_layout = table.concat(layouts, ",")
   kb_variant = table.concat(variants, ",")
-  kb_options = "grp:alts_toggle"
+  kb_options = append_kb_option(kb_options, "grp:alts_toggle")
 end
 
-if kb_options == "" then
+if not kb_options:find("grp:", 1, true) then
   local layouts = {}
   for layout in (kb_layout .. ","):gmatch("([^,]*),") do
     layouts[#layouts + 1] = layout
@@ -103,7 +113,7 @@ if kb_options == "" then
   if #layouts > 1 then
     for _, layout in ipairs(layouts) do
       if non_latin_layouts:find(" " .. layout .. " ", 1, true) then
-        kb_options = "grp:alts_toggle"
+        kb_options = append_kb_option(kb_options, "grp:alts_toggle")
         break
       end
     end
@@ -220,10 +230,11 @@ hl.config({
     kb_layout = kb_layout,
     kb_variant = kb_variant,
     kb_options = kb_options,
-    numlock_by_default = false,
+    numlock_by_default = true,
     repeat_delay = 300,
     repeat_rate = 50,
     follow_mouse = 1,
+    float_switch_override_focus = 0,
     sensitivity = 0.0,
     scroll_factor = 1.0,
   },
@@ -237,7 +248,7 @@ if cfg.touchpadEnable then
         tap_to_click = true,
         disable_while_typing = true,
         clickfinger_behavior = true,
-        scroll_factor = 1.1,
+        scroll_factor = 1.0,
       },
     },
   })

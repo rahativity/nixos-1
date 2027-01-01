@@ -946,6 +946,7 @@
     transparencyEnabled = hostCtx.theme.transparencyEnabled;
     keyboardLayout = hyprCfg.keyboardLayout;
     keyboardVariant = hyprCfg.keyboardVariant;
+    keyboardOptions = hyprCfg.keyboardOptions;
     terminal = defaultTerminal;
     launcherProvider = hostCtx.desktopShell.launcher.provider;
     dbusUpdateBin = "${pkgs.dbus}/bin/dbus-update-activation-environment";

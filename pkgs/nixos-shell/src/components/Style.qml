@@ -57,15 +57,15 @@ QtObject {
   readonly property string fontFamily: StyleConfig.font
   readonly property string monoFamily: "JetBrainsMono Nerd Font"
   readonly property string iconMaterial: "Material Symbols Rounded"
-  readonly property int textXs: 10
-  readonly property int textSm: 11
-  readonly property int textBody: 13
-  readonly property int textTitle: 15
+  readonly property int textXs: 11
+  readonly property int textSm: 12
+  readonly property int textBody: 14
+  readonly property int textTitle: 16
   readonly property int textHero: 22
   readonly property int barIconSize: 16
   readonly property var tabularNums: ({ "tnum": 1 })
   readonly property int fontSizeSm: textSm
-  readonly property int fontSizeBody: 12
+  readonly property int fontSizeBody: 13
   readonly property int fontSizeIcon: barIconSize
 
   // Motion & animation tokens

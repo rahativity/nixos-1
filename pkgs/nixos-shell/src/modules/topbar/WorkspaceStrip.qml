@@ -52,7 +52,7 @@ Item {
           color: omItem.focused ? Theme.primary : wsCluster.adaptiveFg
           opacity: omItem.occupied || omItem.focused ? 1.0 : 0.45
           font.family: omItem.focused ? Style.monoFamily : Style.fontFamily
-          font.pixelSize: 12
+          font.pixelSize: Style.fontSizeBody
           font.weight: omItem.occupied || omItem.focused ? Font.DemiBold : Font.Medium
           font.features: Style.tabularNums
 

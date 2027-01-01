@@ -75,7 +75,8 @@ The default modifier is `SUPER`. You can view the live cheatsheet anytime with `
 | `SUPER + Y` | Files (Yazi in terminal) |
 | `SUPER + ALT + M` | Audio control (`pavucontrol`) |
 | `SUPER + ALT + C` | Color picker (`hyprpicker -a`) |
-| `SUPER + ALT + Z` | Open NixOS in Antigravity (`antigravity-ide ~/nixos`) |
+| `SUPER + CTRL + Z` | Open NixOS in Antigravity (`antigravity-ide "$HOME/nixos"`) |
+| `SUPER + CTRL + C` | Open Competitive Programming in VS Code (`code "$HOME/Github/CP"`) |
 | `SUPER + SHIFT + D` | Discord |
 | `SUPER + O` | OBS Studio |
 | `SUPER + G` | GIMP |
@@ -112,7 +113,8 @@ The default modifier is `SUPER`. You can view the live cheatsheet anytime with `
 | Keybinding | Action |
 | --- | --- |
 | `PRINT` / `SUPER + S` / `SUPER + ALT + S` / `SUPER + SHIFT + Z` | Region screenshot overlay |
-| `SUPER + SHIFT + S` / `SUPER + CTRL + S` | Full-output screenshot |
+| `SUPER + SHIFT + S` | Active window screenshot |
+| `SUPER + CTRL + S` | Full-output screenshot |
 | `SUPER + SHIFT + A` | OCR text capture (region) |
 | `SUPER + SHIFT + O` | Scan QR code (sensitive) |
 | `SUPER + CTRL + R` | Toggle screen recorder |
@@ -122,13 +124,17 @@ The default modifier is `SUPER`. You can view the live cheatsheet anytime with `
 | Keybinding | Action |
 | --- | --- |
 | `SUPER + BACKSLASH` | Cycle workspace layout (`dwindle` / `floating` / `scrolling`) |
+| `SUPER + ALT + 1` / `2` / `3` | Set workspace layout (`dwindle` / `floating` / `scrolling`) |
 | `SUPER + SHIFT + BACKSPACE` | Toggle window gaps |
-| `SUPER + CTRL + Z` | Zoom in |
+| `SUPER + ALT + Z` / `SUPER + ALT + SHIFT + Z` | Zoom in / Zoom out |
 | `SUPER + CTRL + ALT + Z` | Reset zoom |
 | `SUPER + SHIFT + P` / `XF86Display` | Toggle Mirror / Extend display |
 | `SUPER + X` | Close active window |
 | `SUPER + SHIFT + F` | Fullscreen |
+| `SUPER + Z` | Maximize (keep top bar) |
 | `SUPER + CTRL + F` | Toggle floating |
+| `SUPER + CTRL + P` | Pin floating window |
+| `SUPER + ALT + V` | Center floating window |
 | `SUPER + ALT + F` | Float all windows on workspace |
 | `SUPER + P` | Toggle pseudo-tile |
 | `SUPER + SHIFT + I` | Toggle dwindle split |

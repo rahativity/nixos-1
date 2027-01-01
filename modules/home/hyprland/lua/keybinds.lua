@@ -49,7 +49,8 @@ exec_bind(mod .. " + F", "nautilus", "Files (Nautilus)")
 exec_bind(mod .. " + Y", terminal .. " -e yazi", "Files (Yazi)")
 exec_bind(mod .. " + ALT + M", "pavucontrol", "Audio Control")
 exec_bind(mod .. " + ALT + C", "pkill hyprpicker || hyprpicker -a", "Color Picker")
-exec_bind(mod .. " + ALT + Z", "antigravity-ide ~/nixos", "Antigravity (NixOS)")
+exec_bind(mod .. " + CTRL + Z", 'antigravity-ide "$HOME/nixos"', "Antigravity (NixOS)")
+exec_bind(mod .. " + CTRL + C", 'code "$HOME/Github/CP"', "VS Code (CP)")
 exec_bind(mod .. " + SHIFT + D", "discord", "Discord")
 exec_bind(mod .. " + O", "obs", "OBS Studio")
 exec_bind(mod .. " + G", "gimp", "GIMP")
@@ -59,7 +60,7 @@ exec_bind(mod .. " + T", "thunar", "Thunar")
 exec_bind("PRINT", shell_ipc("capture", "region"), "Screenshot Capture Overlay")
 exec_bind(mod .. " + S", shell_ipc("capture", "region"), "Screenshot Capture Overlay")
 exec_bind(mod .. " + ALT + S", shell_ipc("capture", "region"), "Screenshot Capture Overlay")
-exec_bind(mod .. " + SHIFT + S", shell_ipc("capture", "screen"), "Screenshot Output")
+exec_bind(mod .. " + SHIFT + S", shell_ipc("capture", "window"), "Screenshot Window")
 exec_bind(mod .. " + CTRL + S", shell_ipc("capture", "screen"), "Screenshot Output")
 exec_bind(mod .. " + SHIFT + Z", shell_ipc("capture", "region"), "Screenshot Capture Overlay")
 exec_bind(mod .. " + SHIFT + A", shell_ipc("capture", "text"), "OCR Region")
@@ -106,12 +107,12 @@ exec_bind(mod .. " + ALT + R", "systemctl reboot", "Reboot")
 exec_bind("XF86PowerOff", shell_ipc("session", "toggle"), "Session / Power Screen")
 
 -- Screen zoom (cursor.zoom_factor, clamped to 1x..4x)
-hl.bind(mod .. " + CTRL + Z", function()
+hl.bind(mod .. " + ALT + Z", function()
   local zoom = (hl.get_config and hl.get_config("cursor.zoom_factor")) or 1
   hl.config({ cursor = { zoom_factor = math.min(zoom + 1, 4) } })
 end, { description = "Zoom In" })
 
-hl.bind(mod .. " + CTRL + SHIFT + Z", function()
+hl.bind(mod .. " + ALT + SHIFT + Z", function()
   local zoom = (hl.get_config and hl.get_config("cursor.zoom_factor")) or 1
   hl.config({ cursor = { zoom_factor = math.max(zoom - 1, 1) } })
 end, { description = "Zoom Out" })
@@ -147,7 +148,7 @@ local layout_order = { "dwindle", "floating", "scrolling" }
 local workspace_layouts = {}
 local FLOATED_TAG = "nixos-mode-floated"
 
-local function cycle_workspace_layout()
+local function set_workspace_layout(next_mode)
   if not (hl.get_active_workspace and hl.get_workspace_windows) then
     return
   end
@@ -158,14 +159,6 @@ local function cycle_workspace_layout()
   end
   local key = tostring(id)
   local current = workspace_layouts[key] or (ws.tiledLayout and ws.tiledLayout ~= "" and ws.tiledLayout) or "dwindle"
-  local next_idx = 1
-  for i, mode in ipairs(layout_order) do
-    if mode == current then
-      next_idx = (i % #layout_order) + 1
-      break
-    end
-  end
-  local next_mode = layout_order[next_idx]
   local windows = hl.get_workspace_windows(key) or {}
 
   if current == "floating" and next_mode ~= "floating" then
@@ -198,7 +191,31 @@ local function cycle_workspace_layout()
   workspace_layouts[key] = next_mode
 end
 
+local function cycle_workspace_layout()
+  if not hl.get_active_workspace then
+    return
+  end
+  local ws = hl.get_active_workspace()
+  local id = ws and tonumber(ws.id)
+  if not id or id < 1 then
+    return
+  end
+  local key = tostring(id)
+  local current = workspace_layouts[key] or (ws.tiledLayout and ws.tiledLayout ~= "" and ws.tiledLayout) or "dwindle"
+  local next_idx = 1
+  for i, mode in ipairs(layout_order) do
+    if mode == current then
+      next_idx = (i % #layout_order) + 1
+      break
+    end
+  end
+  set_workspace_layout(layout_order[next_idx])
+end
+
 hl.bind(mod .. " + BACKSLASH", cycle_workspace_layout, { description = "Cycle Workspace Layout" })
+hl.bind(mod .. " + ALT + 1", function() set_workspace_layout("dwindle") end, { description = "Layout Dwindle" })
+hl.bind(mod .. " + ALT + 2", function() set_workspace_layout("floating") end, { description = "Layout Floating" })
+hl.bind(mod .. " + ALT + 3", function() set_workspace_layout("scrolling") end, { description = "Layout Scrolling" })
 
 -- Window management & layout (dwindle + groups)
 hl.bind(mod .. " + X", hl.dsp.window.close(), { description = "Close Active Window" })
@@ -206,7 +223,7 @@ hl.bind(mod .. " + SHIFT + F", hl.dsp.window.fullscreen({ mode = "fullscreen" })
 hl.bind(mod .. " + Z", hl.dsp.window.fullscreen({ mode = "maximized" }), { description = "Maximize (Keep Bar)" })
 hl.bind(mod .. " + CTRL + F", hl.dsp.window.float({ action = "toggle" }), { description = "Toggle Floating" })
 hl.bind(mod .. " + CTRL + P", hl.dsp.window.pin({ action = "toggle" }), { description = "Pin Window" })
-hl.bind(mod .. " + CTRL + C", hl.dsp.window.center(), { description = "Center Window" })
+hl.bind(mod .. " + ALT + V", hl.dsp.window.center(), { description = "Center Window" })
 hl.bind(mod .. " + U", hl.dsp.exec_raw("focusurgentorlast"), { description = "Focus Urgent or Last Window" })
 hl.bind(mod .. " + ALT + F", hl.dsp.exec_raw("workspaceopt allfloat"), { description = "Float All Windows" })
 hl.bind(mod .. " + P", hl.dsp.window.pseudo({ action = "toggle" }), { description = "Pseudo Tile" })
