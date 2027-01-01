@@ -139,7 +139,6 @@ QtObject {
 
   function begin(nextMode, nextTarget) {
     if (root._busyFreeze || root.countdownActive) return false
-    ShellState.closeTransientPopups("")
 
     if (nextMode) root.setMode(nextMode)
     if (nextTarget === "screen") {
