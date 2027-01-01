@@ -137,7 +137,7 @@ The `nixos.swap.hibernation` module pairs compressed ZRAM (`priority = 100`, `zs
 
 Because btrfs `nodatacow` is a filesystem-wide mount option (ignored on remount, and unsafe if applied to `/` first), CoW is disabled strictly per-subvolume (`chattr +C /swap`) and per-file (`btrfs filesystem mkswapfile`) rather than via mount options.
 
-**Two-step activation (e.g. on `zbook`):**
+**Two-step activation (e.g. on `workbook`):**
 
 1. After your first rebuild on a fresh **Host**, create the CoW-disabled `swap` subvolume and `20G` swapfile with the idempotent helper (safe to re-run; refuses to overwrite a CoW-enabled or corrupted file):
 

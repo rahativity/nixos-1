@@ -10,7 +10,7 @@
     (mkSynthHost [
       {
         nixos = {
-          host = "zbook";
+          host = "workbook";
           user = "ratul";
           hardware.profile = "intel";
           security = {

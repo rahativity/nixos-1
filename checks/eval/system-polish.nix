@@ -8,9 +8,9 @@
 
   vmCfg = self.nixosConfigurations.vm.config;
   nixosVmCfg = self.nixosConfigurations.nixos-vm.config;
-  zbookCfg =
-    if self.nixosConfigurations ? zbook
-    then self.nixosConfigurations.zbook.config
+  workbookCfg =
+    if self.nixosConfigurations ? workbook
+    then self.nixosConfigurations.workbook.config
     else null;
 
   ppdCfg =
@@ -112,7 +112,7 @@
       (evalClean "polish-amd-nvidia-hybrid" amdNvidiaHybridCfg)
       (evalClean "polish-sw-fallback-off" swRenderAutoOffCfg)
     ]
-    ++ lib.optional (zbookCfg != null) (evalClean "polish-zbook" zbookCfg);
+    ++ lib.optional (workbookCfg != null) (evalClean "polish-workbook" workbookCfg);
 in {
   eval-system-polish =
     # 1. systemd-oomd targets ONLY user app.slice (never session.slice, user.slice, or user@.service)
@@ -140,7 +140,7 @@ in {
     # 5. Remembered per-power-state power profiles (active only when backend == ppd)
     assert lib.assertMsg (!(vmCfg.systemd.services ? nixos-powerprofiles-memory)) "nixos-powerprofiles-memory must be absent when backend=none";
     assert lib.assertMsg (ppdCfg.systemd.services ? nixos-powerprofiles-memory) "nixos-powerprofiles-memory must be enabled when backend=ppd";
-    assert lib.assertMsg (zbookCfg == null || !(zbookCfg.systemd.services ? nixos-powerprofiles-memory)) "zbook (auto-cpufreq) must not run nixos-powerprofiles-memory";
+    assert lib.assertMsg (workbookCfg == null || !(workbookCfg.systemd.services ? nixos-powerprofiles-memory)) "workbook (tlp) must not run nixos-powerprofiles-memory";
     # 6. Software rendering auto-fallback option
     assert lib.assertMsg vmCfg.nixos.hyprland.autoSoftwareFallback "autoSoftwareFallback must default to true";
     assert lib.assertMsg (!swRenderAutoOffCfg.nixos.hyprland.autoSoftwareFallback) "autoSoftwareFallback must be overridable to false";

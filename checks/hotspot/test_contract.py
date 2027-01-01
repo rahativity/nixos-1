@@ -411,7 +411,7 @@ class HotspotContractTest(unittest.TestCase):
         self.defaults_path.write_text(
             json.dumps(
                 {
-                    "hostname": "zbook",
+                    "hostname": "workbook",
                     "ssid": None,
                     "security": "wpa2-psk",
                     "band": "2.4ghz",
@@ -531,7 +531,7 @@ class HotspotContractTest(unittest.TestCase):
         self.assertEqual(mode, 0o600, f"expected 0600, got {oct(mode)}")
 
         cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
-        self.assertEqual(cfg["ssid"], "zbook-hotspot")
+        self.assertEqual(cfg["ssid"], "workbook-hotspot")
         self.assertEqual(cfg["security"], "wpa2-psk")
         self.assertEqual(len(cfg["password"]), 12)
         self.assertTrue(cfg["password"].isalnum())
@@ -782,7 +782,7 @@ class HotspotContractTest(unittest.TestCase):
                 stop_resp = self.send_raw({"action": "stop"})
                 self.assertTrue(stop_resp["ok"], stop_resp)
 
-        # Open mode is rejected cleanly on concurrent P2P-GO (live zbook probe showed no SSID/channel beacon)
+        # Open mode is rejected cleanly on concurrent P2P-GO (live probe showed no SSID/channel beacon)
         open_cfg = {
             "ssid": "mode-open",
             "security": "open",
@@ -1183,7 +1183,7 @@ Station aa:bb:cc:dd:ee:01 (on p2p-wlp0s20-0)
         r = self.run_cli("get-config")
         self.assertEqual(r.returncode, 0, r.stderr)
         cfg = json.loads(r.stdout)
-        self.assertEqual(cfg["ssid"], "zbook-hotspot")
+        self.assertEqual(cfg["ssid"], "workbook-hotspot")
         self.assertEqual(cfg["security"], "wpa2-psk")
         self.assertEqual(len(cfg["password"]), 12)
         self.assertEqual(cfg["band"], "2.4ghz")

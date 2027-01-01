@@ -5,7 +5,7 @@ A multi-profile NixOS and Home Manager configuration featuring a Hyprland compos
 ## Language
 
 **Host**:
-A specific physical or virtual machine (such as `zbook`) that defines hardware specifics, monitor layout, and machine-local overrides on top of a **Profile**.
+A specific physical or virtual machine (such as `workbook`) that defines hardware specifics, monitor layout, and machine-local overrides on top of a **Profile**.
 _Avoid_: Machine, node, device
 
 **Profile**:

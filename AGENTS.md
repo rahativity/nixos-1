@@ -18,4 +18,4 @@ Judgement calls checked during `/code-review`. See `CODING_STANDARDS.md`.
 
 ### Verification
 
-Nix check targets, fast local test loops, and `zbook` testing gotchas. See `docs/agents/verification.md`.
+Nix check targets, fast local test loops, and `workbook` testing gotchas. See `docs/agents/verification.md`.

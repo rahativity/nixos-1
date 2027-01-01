@@ -28,7 +28,7 @@ const stOn = hs.normalizeStatus(JSON.stringify({
   gateway: "10.42.0.1",
   subnet: "10.42.0.0/24",
   frequency: 2437,
-  ssid: "zbook-hotspot",
+  ssid: "workbook-hotspot",
   security: "wpa2-psk",
   band: "2.4ghz",
   maxClients: 8,
@@ -48,7 +48,7 @@ assert.equal(stOn.iface, "p2p-wlp0s20-0")
 assert.equal(stOn.uplink, "wlp0s20f3")
 assert.equal(stOn.uplinkType, "wifi")
 assert.equal(stOn.frequency, 2437)
-assert.equal(stOn.ssid, "zbook-hotspot")
+assert.equal(stOn.ssid, "workbook-hotspot")
 assert.equal(stOn.maxClients, 8)
 assert.equal(stOn.clientCount, 2)
 assert.equal(stOn.clients.length, 2)

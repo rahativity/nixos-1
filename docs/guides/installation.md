@@ -174,4 +174,4 @@ Once you log in to Hyprland:
 - To enable btrfs swapfile hibernation on a fresh **Host**, run `sudo nixos-setup-hibernation` after your first rebuild (see [Maintenance & Troubleshooting](maintenance-and-troubleshooting.md)).
 - To keep your config in sync and apply future edits cleanly, use `nixcli rebuild` (see [Maintenance & Troubleshooting](maintenance-and-troubleshooting.md)).
 
-> **Note about `hosts/zbook/`**: `hosts/zbook/` is the author's personal laptop configuration. It enables machine-specific options such as `sops-nix` secrets (`githubAccessTokenEnable`, `wallhavenApiKeyEnable`), fingerprint auth, and Howdy IR face auth with a hardware-specific camera path. Use `hosts/default/` (or `./install-nixos.sh`) for your own machine rather than copying `hosts/zbook/`.
+> **Note about `hosts/workbook/`**: `hosts/workbook/` is a personal laptop configuration with machine-specific options such as fingerprint auth and Howdy IR face auth with a hardware-specific camera path. Use `hosts/default/` (or `./install-nixos.sh`) for a different machine rather than copying `hosts/workbook/`.

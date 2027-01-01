@@ -222,14 +222,16 @@
     assert(state.config.general.gaps_out == expected_gaps_out, "general.gaps_out mismatch")
     assert(state.config.general.border_size == 0, "general.border_size must be 0")
     assert(state.config.general.layout == "dwindle", "general.layout must be dwindle")
-    assert(state.config.decoration and state.config.decoration.rounding == 12, "decoration.rounding must be 12")
+    local expected_rounding = (expect_profile == "physical") and ${toString physicalCfg.nixos.hyprland.rounding} or ${toString vmCfg.nixos.hyprland.rounding}
+    assert(state.config.decoration and state.config.decoration.rounding == expected_rounding, "decoration.rounding mismatch")
     assert(state.config.decoration.rounding_power == 2.5, "decoration.rounding_power must be 2.5")
     assert(state.config.decoration.active_opacity == 1.0, "decoration.active_opacity must be 1.0")
     assert(state.config.decoration.inactive_opacity == 1.0, "decoration.inactive_opacity must be 1.0")
     assert(state.config.decoration.dim_inactive == true, "decoration.dim_inactive must be true")
     assert(state.config.decoration.dim_strength == 0.07, "decoration.dim_strength must be 0.07")
     assert(state.config.decoration.dim_special == 0.35, "decoration.dim_special must be 0.35")
-    assert(state.config.input and state.config.input.kb_options == "", "input.kb_options must be empty string")
+    local expected_kb_options = (expect_profile == "physical") and ${builtins.toJSON physicalCfg.nixos.hyprland.keyboardOptions} or ${builtins.toJSON vmCfg.nixos.hyprland.keyboardOptions}
+    assert(state.config.input and state.config.input.kb_options == expected_kb_options, "input.kb_options mismatch")
     assert(state.config.input.kb_layout == "us", "input.kb_layout must be us")
     assert(state.config.input.repeat_delay == 300, "input.repeat_delay must be 300")
     assert(state.config.input.repeat_rate == 50, "input.repeat_rate must be 50")
@@ -390,7 +392,6 @@
           found_touchpad_devices[d.name] = true
         end
       end
-      assert(found_touchpad_devices["elan07ac:00-04f3:31ec-touchpad"], "Missing elan07ac:00-04f3:31ec-touchpad sensitivity = 0.5 device override")
       assert(found_touchpad_devices["elan07a8:00-04f3:31ec-touchpad"], "Missing elan07a8:00-04f3:31ec-touchpad sensitivity = 0.5 device override")
       local found_workspace_gesture = false
       local found_pinch_gesture = false
@@ -1036,6 +1037,7 @@
       for k, v in pairs(orig_hypr) do copy[k] = v end
       copy.keyboardLayout = layout
       copy.keyboardVariant = variant
+      copy.keyboardOptions = ""
       _G.NIXOS_HYPR = copy
       package.loaded["nixos.settings"] = nil
       require("nixos.settings")

@@ -8,7 +8,7 @@
   "gateway": "10.42.0.1",
   "subnet": "10.42.0.0/24",
   "frequency": 2437,
-  "ssid": "zbook-hotspot",
+  "ssid": "workbook-hotspot",
   "security": "wpa2-psk",
   "band": "2.4ghz",
   "maxClients": 8,

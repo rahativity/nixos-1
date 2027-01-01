@@ -10,10 +10,10 @@
   vmStyle = builtins.fromJSON vmEnv.NIXOS_SHELL_STYLE_JSON;
   vmDefaults = builtins.fromJSON vmEnv.NIXOS_SHELL_DEFAULTS_JSON;
 
-  zbookHm = physicalCfg.home-manager.users.${physicalCfg.nixos.user};
-  zbookEnv = zbookHm.desktop.shellEnv;
-  zbookStyle = builtins.fromJSON zbookEnv.NIXOS_SHELL_STYLE_JSON;
-  zbookDefaults = builtins.fromJSON zbookEnv.NIXOS_SHELL_DEFAULTS_JSON;
+  workbookHm = physicalCfg.home-manager.users.${physicalCfg.nixos.user};
+  workbookEnv = workbookHm.desktop.shellEnv;
+  workbookStyle = builtins.fromJSON workbookEnv.NIXOS_SHELL_STYLE_JSON;
+  workbookDefaults = builtins.fromJSON workbookEnv.NIXOS_SHELL_DEFAULTS_JSON;
   defaultVars = import ../../hosts/default/variables.nix;
 
   # Custom desktopShell configuration exercising every kept nested option.
@@ -158,14 +158,14 @@ in {
     assert lib.assertMsg (!customDefaults.barShowClockActions) "custom barShowClockActions must be false";
     assert lib.assertMsg (!customDefaults.barShowUpdates) "custom barShowUpdates must be false";
     assert lib.assertMsg (customStyle.barClockActions == ["lidGuard" "screenshot"]) "custom barClockActions reorder/filter mismatch";
-    assert lib.assertMsg (!zbookDefaults.barShowWeather) "zbook barShowWeather must be false";
+    assert lib.assertMsg (!workbookDefaults.barShowWeather) "workbook barShowWeather must be false";
     assert lib.assertMsg vmDefaults.barShowWeather "vm barShowWeather must be true";
     assert lib.assertMsg (vmStyle.font == "Google Sans Flex") "default style font mismatch";
     assert lib.assertMsg (!vmStyle.reduceMotion) "default desktopShell.reduceMotion must be false";
-    assert lib.assertMsg (!zbookStyle.reduceMotion) "zbook desktopShell.reduceMotion must be false";
+    assert lib.assertMsg (!workbookStyle.reduceMotion) "workbook desktopShell.reduceMotion must be false";
     assert lib.assertMsg (customStyle.reduceMotion == true) "custom desktopShell.reduceMotion must be true";
-    assert lib.assertMsg (zbookStyle.ccLayout == "two-columns") "zbook CC layout must be two-columns";
-    assert lib.assertMsg (zbookStyle.barStyleClock == "inline") "zbook clock style must be inline";
+    assert lib.assertMsg (workbookStyle.ccLayout == "two-columns") "workbook CC layout must be two-columns";
+    assert lib.assertMsg (workbookStyle.barStyleClock == "inline") "workbook clock style must be inline";
     assert lib.assertMsg (customFailed == []) "custom desktopShell config failed assertions: ${lib.concatStringsSep "; " customFailed}";
     assert lib.assertMsg (customStyle == expectedCustomStyle) "custom NIXOS_SHELL_STYLE_JSON mismatch";
     assert lib.assertMsg (customDefaults ? barHeight && customDefaults ? blurEnabled) "custom NIXOS_SHELL_DEFAULTS_JSON missing expected keys";

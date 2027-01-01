@@ -6,7 +6,7 @@
   system,
 }: rec {
   vmCfg = self.nixosConfigurations.vm.config;
-  physicalCfg = self.nixosConfigurations.zbook.config;
+  physicalCfg = self.nixosConfigurations.workbook.config;
 
   mkHostOverride = extraModules:
     desktopLib.mkHost {
