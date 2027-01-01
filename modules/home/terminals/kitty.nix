@@ -11,7 +11,7 @@ in {
     enable = enabled;
     settings = {
       font_family = "JetBrainsMono Nerd Font";
-      font_size = 12;
+      font_size = 10;
       allow_remote_control = "socket-only";
       scrollback_lines = 10000;
       enable_audio_bell = false;

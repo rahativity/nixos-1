@@ -13,7 +13,7 @@ in {
     settings = {
       config-file = "?${ghosttyColors}";
       font-family = "JetBrainsMono Nerd Font";
-      font-size = 12;
+      font-size = 10;
       background-opacity = termCfg.opacity;
       confirm-close-surface = false;
       window-padding-x = 8;

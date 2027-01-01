@@ -9,6 +9,7 @@
   fpEnabled = config.nixos.security.fingerprint.enable;
   fprintTuiEnabled = fpEnabled && config.nixos.security.fprintTui.enable;
   faceEnabled = config.nixos.security.faceAuth.enable;
+  faceLockscreenEnabled = faceEnabled && config.nixos.security.faceAuth.lockscreen.enable;
   faceSudoPolkitEnabled = faceEnabled && config.nixos.security.faceAuth.sudoPolkit.enable;
   faceDevicePath = config.nixos.security.faceAuth.devicePath;
   ghTokenCfg = config.nixos.security.githubAccessToken;
@@ -41,6 +42,11 @@ in {
         type = lib.types.str;
         default = "/dev/video2";
         description = "V4L2 device path (prefer a stable /dev/v4l/by-path/... symlink) for the IR camera.";
+      };
+      lockscreen.enable = lib.mkOption {
+        type = lib.types.bool;
+        default = true;
+        description = "Whether to enable Howdy face authentication on the qylock Lockscreen (requires faceAuth.enable).";
       };
       sudoPolkit.enable = lib.mkOption {
         type = lib.types.bool;
@@ -175,7 +181,7 @@ in {
       };
 
       # Non-blocking face PAM stack run concurrently by qylock-lock when enabled.
-      nixos-lock-face = lib.mkIf faceEnabled {
+      nixos-lock-face = lib.mkIf faceLockscreenEnabled {
         unixAuth = false;
         fprintAuth = false;
         howdy.enable = true;

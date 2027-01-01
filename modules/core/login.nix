@@ -7,7 +7,7 @@
 }: let
   cfg = config.nixos.login;
   fpEnabled = config.nixos.security.fingerprint.enable;
-  faceAuthEnabled = config.nixos.security.faceAuth.enable;
+  faceAuthEnabled = config.nixos.security.faceAuth.enable && config.nixos.security.faceAuth.lockscreen.enable;
   clock24h = config.nixos.bar.clock24h;
   userFullName =
     if config.nixos.userFullName != null

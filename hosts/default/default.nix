@@ -48,6 +48,7 @@ in {
       faceAuth = {
         enable = vars.faceAuthEnable;
         devicePath = vars.faceAuthDevicePath;
+        lockscreen.enable = vars.faceAuthLockscreenEnable or true;
         sudoPolkit.enable = vars.faceAuthSudoPolkitEnable;
       };
       githubAccessToken.enable = vars.githubAccessTokenEnable;
@@ -75,6 +76,7 @@ in {
     # };
 
     # Login Screen (SDDM) & Lockscreen (qylock)
+    boot.consoleTheme.enable = vars.bootConsoleThemeEnable or true;
     login = {
       enable = vars.loginEnable;
       theme = vars.loginTheme;

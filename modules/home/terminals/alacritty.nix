@@ -42,7 +42,7 @@ in {
           family = fontFamily;
           style = "Bold Italic";
         };
-        size = 12;
+        size = 10;
       };
     };
   };

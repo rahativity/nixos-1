@@ -27,8 +27,9 @@
   # Security & idle
   fingerprintEnable = true;
   fprintTuiEnable = true;
-  faceAuthEnable = false;
-  faceAuthDevicePath = "/dev/video2"; # prefer a stable /dev/v4l/by-path/... symlink
+  faceAuthEnable = true;
+  faceAuthDevicePath = "/dev/v4l/by-path/pci-0000:c3:00.4-usb-0:1:1.2-video-index0"; # HP IR Camera (video2)
+  faceAuthLockscreenEnable = false;
   faceAuthSudoPolkitEnable = true;
   # Set to true after creating /var/lib/sops-nix/key.txt, .sops.yaml, secrets/secrets.yaml,
   # and uncommenting sops.defaultSopsFile in default.nix.
@@ -49,6 +50,7 @@
   loginEnable = true;
   loginTheme = "material-you-dark"; # any directory under qylock's themes/
   loginThemeOptions = {}; # optional per-theme tweaks (e.g. clockwork.orbital, terraria, Genshin, osu)
+  bootConsoleThemeEnable = false; # false keeps classic black background + green [ OK ] boot text
 
   # ── Top Bar (strictly declarative) ──────────────────────────────────────────
   bar = {

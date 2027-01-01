@@ -29,6 +29,7 @@
   fprintTuiEnable = true;
   faceAuthEnable = false;
   faceAuthDevicePath = "/dev/video2"; # prefer a stable /dev/v4l/by-path/... symlink
+  faceAuthLockscreenEnable = true;
   faceAuthSudoPolkitEnable = true;
   # Set to true after creating /var/lib/sops-nix/key.txt, .sops.yaml, secrets/secrets.yaml,
   # and uncommenting sops.defaultSopsFile in default.nix.
@@ -49,6 +50,7 @@
   loginEnable = true;
   loginTheme = "material-you-dark"; # any directory under qylock's themes/
   loginThemeOptions = {}; # optional per-theme tweaks (e.g. clockwork.orbital, terraria, Genshin, osu)
+  bootConsoleThemeEnable = true; # set false for classic black background + green [ OK ] boot text
 
   # ── Top Bar (strictly declarative) ──────────────────────────────────────────
   bar = {

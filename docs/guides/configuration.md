@@ -46,6 +46,7 @@ nixcli rebuild
 | `fprintTuiEnable` | bool | Install `fprint-tui` (requires `fingerprintEnable = true`). |
 | `faceAuthEnable` | bool | Enable Howdy IR facial auth (see [Secrets & Biometrics](secrets-and-biometrics.md)). |
 | `faceAuthDevicePath` | string | Stable `/dev/v4l/by-path/...` path to your IR camera. |
+| `faceAuthLockscreenEnable` | bool | Use Howdy on the `qylock` **Lockscreen** (set `false` to keep lockscreen password + fingerprint only). |
 | `faceAuthSudoPolkitEnable` | bool | Use Howdy on `sudo` and `polkit-1`. |
 | `githubAccessTokenEnable` | bool | Load a `sops-nix` GitHub PAT for Nix (requires `.sops.yaml`, age key, and `secrets/secrets.yaml`). |
 | `wallhavenApiKeyEnable` | bool | Load a `sops-nix` Wallhaven API key for the Wallhaven browser. |

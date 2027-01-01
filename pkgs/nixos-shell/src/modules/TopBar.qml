@@ -357,22 +357,23 @@ PanelWindow {
     readonly property real centerMaxX: Math.max(centerMinX, rightGroup.x - Style.space2 - centerGroup.width)
     readonly property real idealCenterX: (width - centerGroup.width) / 2
 
-    // Left: NixOS launcher button + Workspaces
+    // Left: launcher button + Workspaces
     Row {
       id: leftGroup
       anchors.left: parent.left
+      anchors.leftMargin: -Math.floor(Style.barSpacing / 2)
       anchors.verticalCenter: parent.verticalCenter
       spacing: 0
 
       BarItemShell {
         activeItem: SettingsService.barShowLauncher
-        padLeft: Style.space1
-        padRight: 2
+        padLeft: 0
+        padRight: 0
 
         Rectangle {
           id: launcherBtn
           anchors.verticalCenter: parent.verticalCenter
-          implicitWidth: 26
+          implicitWidth: 20
           implicitHeight: Style.barHeight
           radius: Style.radiusSm
           color: "transparent"
@@ -419,7 +420,7 @@ PanelWindow {
 
       BarItemShell {
         activeItem: SettingsService.barShowWorkspaces
-        padLeft: 2
+        padLeft: 0
         padRight: Style.space1
 
         WorkspaceStrip {
