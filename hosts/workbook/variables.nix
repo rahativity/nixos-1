@@ -1,24 +1,24 @@
-# Host variables for zbook (consumed by hosts/zbook/default.nix).
+# Host variables template (consumed by hosts/default/default.nix).
 {
   # ── Identity & Locale ───────────────────────────────────────────────────────
-  host = "zbook";
-  user = "ratul";
-  userFullName = "Rezwan Ahmed Ratul";
+  host = "workbook";
+  user = "rahat";
+  userFullName = "rahat";
   timeZone = "Asia/Dhaka";
   consoleKeyMap = "us";
 
   # Optional Git identity (null to skip)
-  gitUsername = "rezwanahmedratul";
-  gitEmail = "rezwanahmedratul007@gmail.com";
+  gitUsername = "rahat";
+  gitEmail = "rahatbabu122@gmail.com";
 
   # ── System Defaults ─────────────────────────────────────────────────────────
   # Power manager: "ppd" | "tlp" | "auto-cpufreq" | "none"
   # "tlp" has zero resident daemon; "ppd" is a small C daemon with shell UI switching.
-  powerBackend = "auto-cpufreq";
+  powerBackend = "tlp";
 
-  # Cap Nix build parallelism so heavy compiles do not thrash 16 GiB RAM/ZRAM.
-  nixMaxJobs = 2;
-  nixCores = 8;
+  # Optional cap on Nix build parallelism (null uses Nix defaults).
+  nixMaxJobs = null;
+  nixCores = null;
 
   # Default terminal: "alacritty" | "kitty" | "ghostty"
   defaultTerminal = "alacritty";
@@ -27,39 +27,37 @@
   # Security & idle
   fingerprintEnable = true;
   fprintTuiEnable = true;
-  faceAuthEnable = true;
-  faceAuthDevicePath = "/dev/v4l/by-path/pci-0000:00:14.0-usb-0:1:1.2-video-index0";
+  faceAuthEnable = false;
+  faceAuthDevicePath = "/dev/video2"; # prefer a stable /dev/v4l/by-path/... symlink
   faceAuthSudoPolkitEnable = true;
-  # Set to true after creating /var/lib/sops-nix/key.txt, .sops.yaml, and secrets/secrets.yaml.
-  githubAccessTokenEnable = true;
+  # Set to true after creating /var/lib/sops-nix/key.txt, .sops.yaml, secrets/secrets.yaml,
+  # and uncommenting sops.defaultSopsFile in default.nix.
+  githubAccessTokenEnable = false;
   # Set to true after adding `wallhaven_api_key` to secrets/secrets.yaml.
-  wallhavenApiKeyEnable = true;
+  wallhavenApiKeyEnable = false;
   idleEnable = true;
 
-  # Swap & hibernation (ZRAM priority 100 + CoW-disabled 20G btrfs swapfile priority 10).
-  # Two-step activation: run `sudo ./scripts/setup-hibernation.sh` (or
-  # `sudo nixos-setup-hibernation`), paste the printed resumeOffset below,
-  # and set hibernationEnable = true before rebuilding.
-  hibernationEnable = true;
+  # Swap & hibernation (ZRAM priority 100 + CoW-disabled btrfs swapfile priority 10).
+  hibernationEnable = false;
   hibernationSizeGB = 20;
   hibernationSwapfilePath = "/swap/swapfile";
-  hibernationResumeDevice = "/dev/disk/by-uuid/12cc9cc3-3f62-4502-8289-24d319724bbf";
-  hibernationResumeOffset = 17048832;
+  hibernationResumeDevice = "";
+  hibernationResumeOffset = null;
   hibernationRamGB = 16;
 
   # Login Screen (SDDM) & Lockscreen (qylock)
   loginEnable = true;
-  loginTheme = "sword"; # any directory under qylock's themes/
+  loginTheme = "material-you-dark"; # any directory under qylock's themes/
   loginThemeOptions = {}; # optional per-theme tweaks (e.g. clockwork.orbital, terraria, Genshin, osu)
 
   # ── Top Bar (strictly declarative) ──────────────────────────────────────────
   bar = {
     # Layout & Geometry
-    height = 25;
+    height = 38;
     clock24h = false;
     topMargin = 0;
     sideMargin = 4;
-    spacing = 2;
+    spacing = 3;
     contentScale = 1.0; # 0.75 – 1.5
     popupGap = 8;
 
@@ -85,7 +83,7 @@
       clockActions = true;
       clock = true;
       updates = true;
-      weather = false; # hidden until WeatherService has data
+      weather = true; # hidden until WeatherService has data
 
       # Right (utility & notifications)
       indicators = true;
@@ -104,7 +102,7 @@
 
   # ── Weather ─────────────────────────────────────────────────────────────────
   weather = {
-    city = "Shahzadpur";
+    city = ""; # empty uses IP geolocation
     fahrenheit = false;
     intervalMin = 15;
   };
@@ -113,7 +111,7 @@
   theme = {
     mode = "dark"; # initial seed ("dark" | "light"); mutable at runtime
     scheme = "tonal-spot"; # "tonal-spot" | "vibrant" | "expressive" | "fidelity" | "content" | "neutral" | "monochrome" | "rainbow" | "fruit-salad"
-    transparencyEnabled = false;
+    transparencyEnabled = true;
     transitionKind = "slanted"; # "slanted" | "crossfade" | "instant"
   };
 
@@ -128,15 +126,15 @@
       styles = {
         sliders = "thin"; # "bold" | "plain" | "thin" | "wavy"
         bigTiles = "pill"; # "pill" | "shapes" | "compact" | "outline"
-        tiles = "shapes"; # "round" | "shapes" | "icons" | "square"
-        gauges = "rings"; # "rings" | "bars" | "tiles" | "compact" | "graph" | "dial"
+        tiles = "round"; # "round" | "shapes" | "icons" | "square"
+        gauges = "tiles"; # "rings" | "bars" | "tiles" | "compact" | "graph" | "dial"
       };
     };
 
     launcher = {
       provider = "quickshell"; # "quickshell" | "vicinae"
       modes = true;
-      width = "standard"; # "compact" | "standard" | "wide" (clipboard split preview uses 920×560 max)
+      width = "wide"; # "compact" | "standard" | "wide"
       density = "compact"; # "compact" | "comfortable"
       searchPosition = "bottom"; # "top" | "bottom"
       modeBar = false;
@@ -159,21 +157,21 @@
   hyprAnimationsEnable = true;
   hyprTouchpadEnable = true;
 
-  hyprGapsIn = 1;
-  hyprGapsOut = 0;
+  hyprGapsIn = 4;
+  hyprGapsOut = 4;
   hyprBorderSize = 0;
   hyprRounding = 12;
 
   # ── Services ────────────────────────────────────────────────────────────────
-  hotspotEnable = true;
+  hotspotEnable = false;
   opensshEnable = false;
-  cloudflareWarpEnable = true;
+  cloudflareWarpEnable = false;
   dockerEnable = false;
   kdeconnectEnable = true;
   modemManagerEnable = false;
   crashWatchEnable = false;
-  avahiEnable = true;
-  gvfsEnable = true;
+  avahiEnable = false;
+  gvfsEnable = false;
   udisks2Enable = false;
   smartdEnable = false;
   printingEnable = false;

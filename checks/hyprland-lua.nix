@@ -384,13 +384,14 @@
       assert(state.config.input.touchpad.disable_while_typing == true, "touchpad.disable_while_typing must be true")
       assert(state.config.input.touchpad.clickfinger_behavior == true, "touchpad.clickfinger_behavior must be true")
       assert(state.config.input.touchpad.scroll_factor == 1.1, "touchpad.scroll_factor must be 1.1")
-      local found_touchpad_device = false
+      local found_touchpad_devices = {}
       for _, d in ipairs(state.devices) do
-        if d.name == "elan07ac:00-04f3:31ec-touchpad" and d.sensitivity == 0.3 then
-          found_touchpad_device = true
+        if d.sensitivity == 0.5 then
+          found_touchpad_devices[d.name] = true
         end
       end
-      assert(found_touchpad_device, "Missing elan07ac:00-04f3:31ec-touchpad sensitivity = 0.3 device override")
+      assert(found_touchpad_devices["elan07ac:00-04f3:31ec-touchpad"], "Missing elan07ac:00-04f3:31ec-touchpad sensitivity = 0.5 device override")
+      assert(found_touchpad_devices["elan07a8:00-04f3:31ec-touchpad"], "Missing elan07a8:00-04f3:31ec-touchpad sensitivity = 0.5 device override")
       local found_workspace_gesture = false
       local found_pinch_gesture = false
       local found_overview_up = false
@@ -473,8 +474,9 @@
       "ALT+SUPER+H", "ALT+SUPER+J", "ALT+SUPER+K", "ALT+SUPER+L",
       "SUPER+SPACE", "SHIFT+SUPER+SPACE",
       "ALT+TAB", "ALT+SUPER+G",
-      "PRINT", "SUPER+S", "SHIFT+SUPER+A", "CTRL+SUPER+R",
-      "SUPER+RETURN", "SUPER+B", "SUPER+F", "SUPER+Y",
+      "PRINT", "SUPER+S", "ALT+SUPER+S", "SHIFT+SUPER+S", "CTRL+SUPER+S", "SHIFT+SUPER+Z", "SHIFT+SUPER+A", "SHIFT+SUPER+O", "CTRL+SUPER+R",
+      "SUPER+RETURN", "SUPER+B", "SUPER+F", "SUPER+Y", "ALT+SUPER+Z", "SHIFT+SUPER+D", "SUPER+O", "SUPER+G", "SUPER+T",
+      "ALT+SUPER+0", "SHIFT+SUPER+R", "ALT+SUPER+P", "ALT+SUPER+R", "SHIFT+SUPER+C",
       "CTRL+SUPER+L", "ALT+SPACE", "SHIFT+SUPER+RETURN",
       "SUPER+ESCAPE", "CTRL+SUPER+V", "SUPER+E", "SUPER+TAB",
       "SUPER+C", "SUPER+M", "SHIFT+SUPER+N", "SHIFT+SUPER+W",
@@ -550,15 +552,22 @@
     for _, k in ipairs({ "XF86MONBRIGHTNESSUP", "XF86MONBRIGHTNESSDOWN", "ALT+XF86MONBRIGHTNESSUP", "ALT+XF86MONBRIGHTNESSDOWN", "SHIFT+XF86MONBRIGHTNESSUP", "SHIFT+XF86MONBRIGHTNESSDOWN" }) do
       assert(bind_cmds[k]:find("nixos-brightness-display", 1, true), k .. " must invoke nixos-brightness-display")
     end
-    assert(bind_cmds["XF86MONBRIGHTNESSUP"]:find("+5%", 1, true), "normal brightness up must adjust by +5%")
-    assert(bind_cmds["XF86MONBRIGHTNESSDOWN"]:find("5%-", 1, true), "normal brightness down must adjust by 5%-")
-    assert(bind_cmds["ALT+XF86MONBRIGHTNESSUP"]:find("+1%", 1, true), "ALT brightness up must adjust by +1%")
-    assert(bind_cmds["ALT+XF86MONBRIGHTNESSDOWN"]:find("1%-", 1, true), "ALT brightness down must adjust by 1%-")
+    assert(bind_cmds["XF86MONBRIGHTNESSUP"]:find("+1%", 1, true), "normal brightness up must adjust by +1%")
+    assert(bind_cmds["XF86MONBRIGHTNESSDOWN"]:find("1%-", 1, true), "normal brightness down must adjust by 1%-")
+    assert(bind_cmds["ALT+XF86MONBRIGHTNESSUP"]:find("+5%", 1, true), "ALT brightness up must adjust by +5%")
+    assert(bind_cmds["ALT+XF86MONBRIGHTNESSDOWN"]:find("5%-", 1, true), "ALT brightness down must adjust by 5%-")
     assert(bind_cmds["SHIFT+XF86MONBRIGHTNESSUP"]:find("100%", 1, true), "SHIFT brightness up must set 100%")
     assert(bind_cmds["SHIFT+XF86MONBRIGHTNESSDOWN"]:find("1%", 1, true), "SHIFT brightness down must set 1%")
-    assert(bind_cmds["ALT+SUPER+P"]:find("session toggle", 1, true), "SUPER+ALT+P must route through SessionScreen")
-    assert(bind_cmds["ALT+SUPER+R"]:find("session toggle", 1, true), "SUPER+ALT+R must route through SessionScreen")
-    assert(bind_cmds["SHIFT+SUPER+C"]:find("session toggle", 1, true), "SUPER+SHIFT+C must route through SessionScreen")
+    assert(bind_cmds["ALT+SUPER+P"] == "systemctl poweroff", "SUPER+ALT+P must power off")
+    assert(bind_cmds["ALT+SUPER+R"] == "systemctl reboot", "SUPER+ALT+R must reboot")
+    local shift_super_c_action = nil
+    for _, b in ipairs(state.binds) do
+      if normalize_chord(b.keys) == "SHIFT+SUPER+C" then
+        shift_super_c_action = b.action
+        break
+      end
+    end
+    assert(type(shift_super_c_action) == "table" and shift_super_c_action.dispatcher == "hl.dsp.exit", "SUPER+SHIFT+C must exit Hyprland")
     assert(state.submaps["resize"] and #state.submaps["resize"] >= 18, "resize submap must register HJKL/Arrow/fine/exit binds")
 
     -- Verify ALT+SHIFT+TAB uses alter_zorder(bottom) instead of bring_to_top

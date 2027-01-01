@@ -1,22 +1,19 @@
-# Live Host definition for zbook (auto-discovered by flake.nix).
-# Host-specific settings live in ./variables.nix, ./applications.nix, and ./hardware.nix.
+# Template Host definition — never built directly (hosts/default is excluded
+# from flake.nix auto-discovery). Copy this directory to hosts/<hostname>/ or
+# run ./install-nixos.sh to generate a real Host with hardware.nix.
 {...}: let
   vars = import ./variables.nix;
 in {
   imports = [
     # Pick one Profile:
     #   intel | amd | nvidia | nvidia-laptop | amd-nvidia-hybrid | vm
-    ../../profiles/intel
+    ../../profiles/amd
     ./hardware.nix
     ./applications.nix
   ];
 
-  sops.defaultSopsFile = ../../secrets/secrets.yaml;
-
-  # Tune btrfs mount options here rather than editing generated hardware.nix.
-  fileSystems."/".options = ["compress=zstd:1" "noatime"];
-  fileSystems."/nix".options = ["compress=zstd:1" "noatime"];
-  fileSystems."/home".options = ["compress=zstd:1" "noatime"];
+  # Uncomment after creating secrets/secrets.yaml with `sops secrets/secrets.yaml`:
+  # sops.defaultSopsFile = ../../secrets/secrets.yaml;
 
   nixos = {
     host = vars.host;

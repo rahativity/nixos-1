@@ -75,6 +75,11 @@ The default modifier is `SUPER`. You can view the live cheatsheet anytime with `
 | `SUPER + Y` | Files (Yazi in terminal) |
 | `SUPER + ALT + M` | Audio control (`pavucontrol`) |
 | `SUPER + ALT + C` | Color picker (`hyprpicker -a`) |
+| `SUPER + ALT + Z` | Open NixOS in Antigravity (`antigravity-ide ~/nixos`) |
+| `SUPER + SHIFT + D` | Discord |
+| `SUPER + O` | OBS Studio |
+| `SUPER + G` | GIMP |
+| `SUPER + T` | Thunar |
 
 ### Desktop Shell & Session
 
@@ -97,17 +102,17 @@ The default modifier is `SUPER`. You can view the live cheatsheet anytime with `
 | `SUPER + CTRL + G` | Toggle **Lid Guard** |
 | `SUPER + CTRL + K` | Keybindings cheatsheet |
 | `SUPER + ESCAPE` | Session / Power screen |
-| `SUPER + ALT + 0` | Reload **Desktop Shell** & Hyprland (`nixos-reload-shell`) |
-| `SUPER + ALT + P` | Power off |
-| `SUPER + ALT + R` | Reboot |
+| `SUPER + ALT + 0` / `SUPER + SHIFT + R` | Reload **Desktop Shell** & Hyprland (`nixos-reload-shell`) |
+| `SUPER + ALT + P` | Power off (`systemctl poweroff`) |
+| `SUPER + ALT + R` | Reboot (`systemctl reboot`) |
 | `SUPER + SHIFT + C` | Exit Hyprland |
 
 ### Screenshots, OCR & Screen Recording
 
 | Keybinding | Action |
 | --- | --- |
-| `PRINT` / `SUPER + S` / `SUPER + SHIFT + Z` | Region screenshot overlay |
-| `SUPER + SHIFT + S` | Full-output screenshot |
+| `PRINT` / `SUPER + S` / `SUPER + ALT + S` / `SUPER + SHIFT + Z` | Region screenshot overlay |
+| `SUPER + SHIFT + S` / `SUPER + CTRL + S` | Full-output screenshot |
 | `SUPER + SHIFT + A` | OCR text capture (region) |
 | `SUPER + SHIFT + O` | Scan QR code (sensitive) |
 | `SUPER + CTRL + R` | Toggle screen recorder |
@@ -154,7 +159,7 @@ The default modifier is `SUPER`. You can view the live cheatsheet anytime with `
 | --- | --- |
 | `XF86AudioRaiseVolume` / `LowerVolume` | Volume ±5% with OSD |
 | `XF86AudioMute` / `MicMute` | Toggle speaker / microphone mute |
-| `XF86MonBrightnessUp` / `Down` | Brightness ±5% with OSD (`ALT` ±1%, `SHIFT` 100%/1%) |
+| `XF86MonBrightnessUp` / `Down` | Brightness ±1% with OSD (`ALT` ±5%, `SHIFT` 100%/1%) |
 | `XF86AudioPlay` / `Pause` / `Next` / `Prev` | Media playback (`playerctl`) |
 | `Caps_Lock` | Caps Lock OSD indicator |
 

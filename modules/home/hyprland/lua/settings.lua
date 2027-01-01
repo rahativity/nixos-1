@@ -242,10 +242,15 @@ if cfg.touchpadEnable then
     },
   })
 
-  hl.device({
-    name = "elan07ac:00-04f3:31ec-touchpad",
-    sensitivity = 0.3,
-  })
+  for _, touchpad_name in ipairs({
+    "elan07ac:00-04f3:31ec-touchpad",
+    "elan07a8:00-04f3:31ec-touchpad",
+  }) do
+    hl.device({
+      name = touchpad_name,
+      sensitivity = 0.5,
+    })
+  end
 
   if not _G.NIXOS_HYPR_RELOADING then
     hl.gesture({

@@ -49,11 +49,18 @@ exec_bind(mod .. " + F", "nautilus", "Files (Nautilus)")
 exec_bind(mod .. " + Y", terminal .. " -e yazi", "Files (Yazi)")
 exec_bind(mod .. " + ALT + M", "pavucontrol", "Audio Control")
 exec_bind(mod .. " + ALT + C", "pkill hyprpicker || hyprpicker -a", "Color Picker")
+exec_bind(mod .. " + ALT + Z", "antigravity-ide ~/nixos", "Antigravity (NixOS)")
+exec_bind(mod .. " + SHIFT + D", "discord", "Discord")
+exec_bind(mod .. " + O", "obs", "OBS Studio")
+exec_bind(mod .. " + G", "gimp", "GIMP")
+exec_bind(mod .. " + T", "thunar", "Thunar")
 
 -- Screenshots, OCR, and screen recording
 exec_bind("PRINT", shell_ipc("capture", "region"), "Screenshot Capture Overlay")
 exec_bind(mod .. " + S", shell_ipc("capture", "region"), "Screenshot Capture Overlay")
+exec_bind(mod .. " + ALT + S", shell_ipc("capture", "region"), "Screenshot Capture Overlay")
 exec_bind(mod .. " + SHIFT + S", shell_ipc("capture", "screen"), "Screenshot Output")
+exec_bind(mod .. " + CTRL + S", shell_ipc("capture", "screen"), "Screenshot Output")
 exec_bind(mod .. " + SHIFT + Z", shell_ipc("capture", "region"), "Screenshot Capture Overlay")
 exec_bind(mod .. " + SHIFT + A", shell_ipc("capture", "text"), "OCR Region")
 exec_bind(mod .. " + SHIFT + O", shell_ipc("capture", "qr"), "Scan QR Code (Sensitive)")
@@ -88,10 +95,11 @@ exec_bind(mod .. " + CTRL + G", shell_ipc("lidGuard", "toggle"), "Lid Guard Togg
 -- SUPER + K is Vi focus up; bind cheatsheet to SUPER + CTRL + K to avoid collision.
 exec_bind(mod .. " + CTRL + K", shell_ipc("keybinds", "toggle"), "Keybindings Cheatsheet")
 
--- Power / Session actions (route destructive actions through confirmation screen)
+-- Power / Session actions
 exec_bind(mod .. " + ALT + 0", "nixos-reload-shell", "Reload Desktop Shell & Hyprland")
-exec_bind(mod .. " + ALT + P", shell_ipc("session", "toggleAction poweroff"), "Session / Power Screen (Power Off)")
-exec_bind(mod .. " + ALT + R", shell_ipc("session", "toggleAction reboot"), "Session / Power Screen (Reboot)")
+exec_bind(mod .. " + SHIFT + R", "nixos-reload-shell", "Reload Desktop Shell & Hyprland")
+exec_bind(mod .. " + ALT + P", "systemctl poweroff", "Power Off")
+exec_bind(mod .. " + ALT + R", "systemctl reboot", "Reboot")
 -- Not locked: a locked session hides the menu until unlock, and the key
 -- doubles as the fingerprint reader on Macs and some laptops, so a press
 -- to wake the lock and unlock with a finger left the menu open behind it.
@@ -208,7 +216,7 @@ hl.bind(mod .. " + BRACKETRIGHT", hl.dsp.group.next(), { description = "Next Gro
 hl.bind(mod .. " + BRACKETLEFT", hl.dsp.group.prev(), { description = "Previous Group Tab" })
 hl.bind(mod .. " + ALT + BRACKETRIGHT", hl.dsp.group.move_window({ direction = "right" }), { description = "Move Into Group Right" })
 hl.bind(mod .. " + ALT + BRACKETLEFT", hl.dsp.group.move_window({ direction = "left" }), { description = "Move Into Group Left" })
-exec_bind(mod .. " + SHIFT + C", shell_ipc("session", "toggleAction logout"), "Session / Power Screen (Exit)")
+hl.bind(mod .. " + SHIFT + C", hl.dsp.exit(), { description = "Exit Hyprland" })
 
 -- Focus, move, and swap (Vi H/J/K/L + Arrow keys)
 local dirs = {
@@ -311,10 +319,10 @@ exec_bind("XF86AudioRaiseVolume", "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%
 exec_bind("XF86AudioLowerVolume", "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%- && " .. shell_ipc("osd", "showVolume") .. " >/dev/null 2>&1 || true", "Volume Down", { locked = true, repeating = true })
 exec_bind("ALT + XF86AudioRaiseVolume", "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 1%+ && " .. shell_ipc("osd", "showVolume") .. " >/dev/null 2>&1 || true", "Volume Up Precise", { locked = true, repeating = true })
 exec_bind("ALT + XF86AudioLowerVolume", "wpctl set-volume @DEFAULT_AUDIO_SINK@ 1%- && " .. shell_ipc("osd", "showVolume") .. " >/dev/null 2>&1 || true", "Volume Down Precise", { locked = true, repeating = true })
-exec_bind("XF86MonBrightnessUp", brightness_display_bin .. " +5% >/dev/null 2>&1 || true", "Brightness Up", { locked = true, repeating = true })
-exec_bind("XF86MonBrightnessDown", brightness_display_bin .. " 5%- >/dev/null 2>&1 || true", "Brightness Down", { locked = true, repeating = true })
-exec_bind("ALT + XF86MonBrightnessUp", brightness_display_bin .. " +1% >/dev/null 2>&1 || true", "Brightness Up Precise", { locked = true, repeating = true })
-exec_bind("ALT + XF86MonBrightnessDown", brightness_display_bin .. " 1%- >/dev/null 2>&1 || true", "Brightness Down Precise", { locked = true, repeating = true })
+exec_bind("XF86MonBrightnessUp", brightness_display_bin .. " +1% >/dev/null 2>&1 || true", "Brightness Up", { locked = true, repeating = true })
+exec_bind("XF86MonBrightnessDown", brightness_display_bin .. " 1%- >/dev/null 2>&1 || true", "Brightness Down", { locked = true, repeating = true })
+exec_bind("ALT + XF86MonBrightnessUp", brightness_display_bin .. " +5% >/dev/null 2>&1 || true", "Brightness Up Coarse", { locked = true, repeating = true })
+exec_bind("ALT + XF86MonBrightnessDown", brightness_display_bin .. " 5%- >/dev/null 2>&1 || true", "Brightness Down Coarse", { locked = true, repeating = true })
 exec_bind("SHIFT + XF86MonBrightnessUp", brightness_display_bin .. " 100% >/dev/null 2>&1 || true", "Brightness Maximum", { locked = true })
 exec_bind("SHIFT + XF86MonBrightnessDown", brightness_display_bin .. " 1% >/dev/null 2>&1 || true", "Brightness Minimum", { locked = true })
 
