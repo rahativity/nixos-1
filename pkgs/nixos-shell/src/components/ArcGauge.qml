@@ -52,7 +52,7 @@ Item {
   implicitWidth: root.look === "compact" ? 104 : 84
   implicitHeight: {
     if (root.look === "bars") return 44
-    if (root.look === "tiles") return 96
+    if (root.look === "tiles") return 64
     if (root.look === "compact") return 44
     if (root.look === "graph") return 88
     if (root.look === "dial") return root._ringSize + (root._extra !== "" ? 20 : 6)
@@ -278,56 +278,75 @@ Item {
     }
   }
 
-  // Vertical fill tile look
+  // Clean M3 Expressive vital tile (header label + tabular %, detail, crisp 3px progress bar)
   Rectangle {
     visible: root.look === "tiles"
     anchors.fill: parent
-    radius: Style.radiusLg
-    color: Theme.applyAlpha(root.tone, 0.14)
-    clip: true
-
-    Rectangle {
-      anchors.left: parent.left
-      anchors.right: parent.right
-      anchors.bottom: parent.bottom
-      height: parent.height * root._animated
-      radius: parent.radius
-      color: Theme.applyAlpha(root.tone, 0.28)
-    }
-
-    MaterialSymbol {
-      visible: root._glyph !== ""
-      x: 12
-      y: 10
-      text: root._glyph
-      iconSize: 20
-      color: root.tone
-      fill: 1
-    }
+    radius: 14
+    color: Theme.surfaceInteractive
 
     Column {
-      x: 12
-      width: parent.width - 24
-      anchors.bottom: parent.bottom
+      anchors.fill: parent
+      anchors.leftMargin: 11
+      anchors.rightMargin: 11
+      anchors.topMargin: 8
       anchors.bottomMargin: 8
-      spacing: 0
+      spacing: 4
 
-      Text {
-        text: root._reading
-        font.family: Style.fontFamily
-        font.pixelSize: 20
-        font.weight: Font.Bold
-        font.features: Style.tabularNums
-        color: Theme.fgSurface
+      Item {
+        width: parent.width
+        height: 16
+
+        Text {
+          anchors.left: parent.left
+          anchors.verticalCenter: parent.verticalCenter
+          text: root.label
+          textFormat: Text.PlainText
+          font.family: Style.fontFamily
+          font.pixelSize: Style.textSm
+          font.weight: Font.Medium
+          color: Theme.fgSurfaceVariant
+        }
+
+        Text {
+          anchors.right: parent.right
+          anchors.verticalCenter: parent.verticalCenter
+          text: root._reading + (root._reading === "AC" ? "" : "%")
+          textFormat: Text.PlainText
+          font.family: Style.fontFamily
+          font.pixelSize: Style.textSm
+          font.weight: Font.DemiBold
+          font.features: Style.tabularNums
+          color: Theme.fgSurface
+        }
       }
 
       Text {
         width: parent.width
-        text: root._extra !== "" ? (root.label + " · " + root._extra) : root.label
+        text: root._extra !== "" ? root._extra : "—"
+        textFormat: Text.PlainText
         font.family: Style.fontFamily
-        font.pixelSize: 10
+        font.pixelSize: Style.textXs
+        font.features: Style.tabularNums
         color: Theme.fgSurfaceVariant
         elide: Text.ElideRight
+      }
+
+      Rectangle {
+        width: parent.width
+        height: 3
+        radius: 1.5
+        color: root.trackColor
+        clip: true
+
+        Rectangle {
+          anchors.left: parent.left
+          anchors.top: parent.top
+          anchors.bottom: parent.bottom
+          width: Math.max(root._animated > 0 ? 4 : 0, parent.width * root._animated)
+          radius: 1.5
+          color: root.tone
+        }
       }
     }
   }

@@ -28,7 +28,7 @@ PanelWindow {
   readonly property color cardBg: Theme.surfaceSheet
   readonly property int targetWidth: {
     if (ccLayout === "wide") return 880
-    if (ccLayout === "two-columns") return 700
+    if (ccLayout === "two-columns") return 560
     if (ccLayout === "column") return 400
     return 344
   }
@@ -192,31 +192,87 @@ PanelWindow {
         anchors.margins: Style.space4
         spacing: Style.space3
 
-        // Header: date/title + power button
+        // Header: date + live status subtitle + circular M3 action buttons
         RowLayout {
           id: headerRow
           width: parent.width
           spacing: Style.space2
 
-          Text {
+          Column {
             Layout.fillWidth: true
-            text: ccWindow.useGridLayout
-              ? Qt.formatDateTime(ccClock.date, "dddd, d MMMM")
-              : "Control Center"
-            textFormat: Text.PlainText
-            elide: Text.ElideRight
-            color: Theme.fgSurface
-            font.family: Style.fontFamily
-            font.pixelSize: ccWindow.useGridLayout ? 16 : Style.textTitle
-            font.weight: Font.DemiBold
+            spacing: 2
+
+            Text {
+              width: parent.width
+              text: ccWindow.useGridLayout
+                ? Qt.formatDateTime(ccClock.date, "dddd, d MMMM")
+                : "Control Center"
+              textFormat: Text.PlainText
+              elide: Text.ElideRight
+              color: Theme.fgSurface
+              font.family: Style.fontFamily
+              font.pixelSize: ccWindow.useGridLayout ? 16 : Style.textTitle
+              font.weight: Font.DemiBold
+            }
+
+            Text {
+              visible: ccWindow.useGridLayout
+              width: parent.width
+              text: {
+                const modeLbl = Theme.isDarkMode ? "Dark" : "Light"
+                if (!BatteryService.hasBattery) return "AC Power · " + modeLbl
+                const state = BatteryService.isCharging
+                  ? "Charging"
+                  : (BatteryService.isFull ? "Full" : (BatteryService.timeRemainingLabel || "Battery"))
+                return BatteryService.percentage + "% · " + state + " · " + modeLbl
+              }
+              textFormat: Text.PlainText
+              elide: Text.ElideRight
+              color: Theme.fgSurfaceVariant
+              font.family: Style.fontFamily
+              font.pixelSize: Style.textSm
+              font.features: Style.tabularNums
+            }
           }
 
           IconButton {
+            Layout.preferredWidth: 32
+            Layout.preferredHeight: 32
+            horizontalPadding: 0
+            iconText: Theme.isDarkMode ? "dark_mode" : "light_mode"
+            iconPixelSize: 16
+            baseColor: Theme.surfaceInteractive
+            hoverColor: Theme.surfaceInteractiveHover
+            contentColor: Theme.fgSurface
+            tooltipTitle: Theme.isDarkMode ? "Switch to light theme" : "Switch to dark theme"
+            onClicked: Theme.toggleMode()
+          }
+
+          IconButton {
+            Layout.preferredWidth: 32
+            Layout.preferredHeight: 32
+            horizontalPadding: 0
+            iconText: "lock"
+            iconPixelSize: 16
+            baseColor: Theme.surfaceInteractive
+            hoverColor: Theme.surfaceInteractiveHover
+            contentColor: Theme.fgSurface
+            tooltipTitle: "Lock screen"
+            onClicked: {
+              ShellState.closeTransientPopups("")
+              Quickshell.execDetached(["qylock-lock"])
+            }
+          }
+
+          IconButton {
+            Layout.preferredWidth: 32
+            Layout.preferredHeight: 32
+            horizontalPadding: 0
             iconText: "power_settings_new"
             iconPixelSize: 17
-            baseColor: Theme.surfaceInteractive
+            baseColor: Theme.applyAlpha(Theme.error, 0.16)
             hoverColor: Theme.errorContainer
-            contentColor: Theme.fgSurface
+            contentColor: Theme.error
             tooltipTitle: "Power options"
             onClicked: {
               ShellState.closeTransientPopups("")

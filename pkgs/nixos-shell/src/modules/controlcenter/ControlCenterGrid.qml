@@ -122,6 +122,15 @@ Item {
         ]
       })
     }
+    // Keep 4-column grid symmetrical (no orphan trailing gap on row 3)
+    if (items.length % 4 === 3) {
+      items.push({
+        key: "keybinds",
+        label: "Shortcuts",
+        icon: "keyboard_command_key",
+        active: ShellState.keybindsOpen
+      })
+    }
     return items
   }
 
@@ -161,6 +170,9 @@ Item {
       NightLightService.toggle()
     } else if (key === "hotspot") {
       HotspotService.toggle()
+    } else if (key === "keybinds") {
+      ShellState.closeTransientPopups("")
+      ShellState.openPopup("keybinds")
     }
   }
 
@@ -236,6 +248,10 @@ Item {
     Behavior on color {
       enabled: Theme.animateColors
       ColorAnimation { duration: Style.hoverTransitionMs; easing.type: Easing.OutCubic }
+    }
+    Behavior on radius {
+      enabled: !Style.reduceMotion
+      NumberAnimation { duration: Style.motionFast; easing.type: Easing.OutCubic }
     }
 
     Row {
@@ -403,17 +419,16 @@ Item {
       spacing: Style.space2
 
       readonly property real halfW: Math.max(100, (width - spacing) / 2)
-      readonly property int tileH: gridRoot.bigTileStyle === "compact" ? 50 : 60
-      readonly property int tileRad: gridRoot.bigTileStyle === "shapes"
-        ? Style.radiusSheet
-        : (gridRoot.bigTileStyle === "compact"
-          ? Style.radiusLg
-          : (gridRoot.bigTileStyle === "pill" ? Math.round(tileH / 2) : Style.radiusLg))
+      readonly property int tileH: gridRoot.bigTileStyle === "compact" ? 48 : 52
+      readonly property bool morphShapes: gridRoot.bigTileStyle === "shapes"
+      readonly property int baseTileRad: gridRoot.bigTileStyle === "compact"
+        ? Style.radiusLg
+        : (gridRoot.bigTileStyle === "pill" ? Math.round(tileH / 2) : Style.radiusLg)
 
       BigTile {
         width: parent.halfW
         tileHeight: parent.tileH
-        tileRadius: parent.tileRad
+        tileRadius: parent.morphShapes ? (active ? Math.round(parent.tileH / 2) : 16) : parent.baseTileRad
         iconName: NetworkService.networkIcon()
         titleText: "Wi-Fi"
         subtitleText: NetworkService.wifiConnected
@@ -428,7 +443,7 @@ Item {
       BigTile {
         width: parent.halfW
         tileHeight: parent.tileH
-        tileRadius: parent.tileRad
+        tileRadius: parent.morphShapes ? (active ? Math.round(parent.tileH / 2) : 16) : parent.baseTileRad
         iconName: BluetoothService.iconGlyph()
         titleText: "Bluetooth"
         subtitleText: BluetoothService.statusText
@@ -506,14 +521,14 @@ Item {
   component SmallTilesBlock: BlockCard {
     Grid {
       id: tilesGrid
-      // Balanced 4 or 5 columns (avoids 6+6+1 orphan tile)
+      readonly property bool expressiveMorph: gridRoot.tileStyle === "shapes"
       readonly property int count: gridRoot.tileItems.length
-      readonly property int cols: (count % 4 === 0 || count === 11) ? 4 : 5
+      readonly property int cols: expressiveMorph ? 4 : ((count % 4 === 0 || count === 11) ? 4 : 5)
       readonly property real cellW: Math.max(40, Math.floor((width - (cols - 1) * columnSpacing) / cols))
       width: parent.width
       columns: cols
       columnSpacing: Style.space2
-      rowSpacing: Style.space3
+      rowSpacing: expressiveMorph ? Style.space2 : Style.space3
 
       Repeater {
         model: gridRoot.tileItems
@@ -523,19 +538,68 @@ Item {
           required property var modelData
           readonly property bool isActive: !!modelData.active
           readonly property bool isDanger: String(modelData.tone || "") === "danger"
+          readonly property bool isMorph: tilesGrid.expressiveMorph
           readonly property int btnSz: 42
           readonly property int btnRad: {
             if (gridRoot.tileStyle === "square") return Style.radiusMd
-            if (gridRoot.tileStyle === "shapes") return tItem.isActive ? 14 : 21
+            if (gridRoot.tileStyle === "shapes") return tItem.isActive ? 23 : 16
             return 21
           }
           readonly property color activeBg: isDanger ? Theme.errorContainer : Theme.primary
           readonly property color activeFg: isDanger ? Theme.fgErrorContainer : Theme.fgPrimary
 
           width: tilesGrid.cellW
-          height: gridRoot.tileStyle === "icons" ? 44 : 60
+          height: isMorph ? 46 : (gridRoot.tileStyle === "icons" ? 44 : 60)
 
+          // M3 Expressive morphing squircle -> pill horizontal tile
+          Rectangle {
+            visible: tItem.isMorph
+            anchors.fill: parent
+            radius: tItem.btnRad
+            color: tItem.isActive
+              ? (tileMouse.containsMouse
+                ? Theme.stateLayer(tItem.activeBg, tItem.activeFg, 0.10)
+                : tItem.activeBg)
+              : (tileMouse.containsMouse ? Theme.surfaceInteractiveHover : Theme.surfaceInteractive)
+
+            Behavior on color {
+              ColorAnimation { duration: Style.hoverTransitionMs; easing.type: Easing.OutCubic }
+            }
+            Behavior on radius {
+              enabled: !Style.reduceMotion
+              NumberAnimation { duration: Style.motionFast; easing.type: Easing.OutCubic }
+            }
+
+            Row {
+              anchors.centerIn: parent
+              width: Math.min(parent.width - 16, implicitWidth)
+              spacing: 6
+
+              MaterialSymbol {
+                anchors.verticalCenter: parent.verticalCenter
+                text: String(tItem.modelData.icon || "star")
+                iconSize: 16
+                fill: tItem.isActive ? 1 : 0
+                color: tItem.isActive ? tItem.activeFg : Theme.fgSurface
+              }
+
+              Text {
+                anchors.verticalCenter: parent.verticalCenter
+                width: Math.min(implicitWidth, Math.max(12, tItem.width - 42))
+                elide: Text.ElideRight
+                text: String(tItem.modelData.label || "")
+                textFormat: Text.PlainText
+                color: tItem.isActive ? tItem.activeFg : Theme.fgSurface
+                font.family: Style.fontFamily
+                font.pixelSize: Style.textSm
+                font.weight: tItem.isActive ? Font.DemiBold : Font.Medium
+              }
+            }
+          }
+
+          // Classic circle / square / icon-only tile
           Column {
+            visible: !tItem.isMorph
             anchors.horizontalCenter: parent.horizontalCenter
             spacing: Style.space1
 
@@ -652,7 +716,7 @@ Item {
         value: SystemStatsService.ramPercent / 100.0
         centerText: String(SystemStatsService.ramPercent)
         icon: "developer_board"
-        label: "Memory"
+        label: "RAM"
         detail: SystemStatsService.ramUsedLabel
         tone: Theme.secondary
         history: SystemStatsService.ramHistory
@@ -766,30 +830,20 @@ Item {
   Component {
     id: twoColPreset
 
-    Row {
+    // M3 Expressive balanced flow (560px): full-width connectivity pills,
+    // capsule sliders, symmetrical 4-col morphing tiles, and slim 4-col vitals strip
+    Column {
       width: presetLoader.width
-      spacing: Style.space4
+      spacing: Style.space3
 
-      Column {
-        width: Math.floor((parent.width - Style.space4) * 0.45)
-        spacing: Style.space3
-
-        BigTilesBlock { width: parent.width }
-        SectionRule {}
-        SlidersBlock { width: parent.width }
-        NowPlayingRow { width: parent.width }
-        SectionRule { visible: !gridRoot.cardBehind && PowerProfileService.enabled }
-        PowerProfileSection { width: parent.width }
-      }
-
-      Column {
-        width: parent.width - Math.floor((parent.width - Style.space4) * 0.45) - Style.space4
-        spacing: Style.space3
-
-        SmallTilesBlock { width: parent.width }
-        SectionRule {}
-        GaugesBlock { width: parent.width }
-      }
+      BigTilesBlock { width: parent.width }
+      SlidersBlock { width: parent.width }
+      NowPlayingRow { width: parent.width }
+      SmallTilesBlock { width: parent.width }
+      SectionRule {}
+      GaugesBlock { width: parent.width }
+      SectionRule { visible: !gridRoot.cardBehind && PowerProfileService.enabled }
+      PowerProfileSection { width: parent.width }
     }
   }
 

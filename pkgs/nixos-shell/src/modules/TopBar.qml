@@ -998,12 +998,13 @@ PanelWindow {
         id: notifShell
         itemKey: "notifications"
         activeItem: SettingsService.barShowNotifications
-        padLeft: 2
-        padRight: 2
+        padLeft: 1
+        padRight: 1
 
-        BarIconBtn {
+        StatusIcon {
+          kind: "bell"
           fgColor: barWindow.rightFg
-          iconText: ShellState.dndEnabled ? "notifications_off" : "notifications"
+          dnd: ShellState.dndEnabled
           badgeDot: barWindow.notifStyle === "dot" && NotificationService.historyCount > 0 && !ShellState.notificationsOpen
           badgeCount: barWindow.notifStyle === "badge" && !ShellState.notificationsOpen ? NotificationService.historyCount : 0
           active: ShellState.notificationsOpen
@@ -1044,15 +1045,23 @@ PanelWindow {
         id: wifiShell
         itemKey: "wifi"
         activeItem: SettingsService.barShowWifi
-        padLeft: 2
-        padRight: 2
+        padLeft: 1
+        padRight: 1
 
-        BarIconBtn {
-          fgColor: barWindow.rightFg
-          iconColor: NetworkService.hasCaptivePortal
+        StatusIcon {
+          kind: "wifi"
+          fgColor: NetworkService.hasCaptivePortal
             ? Theme.error
             : (NetworkService.connectivity === "limited" ? Theme.tertiary : barWindow.rightFg)
-          iconText: barWindow.networkGlyph()
+          ethernet: NetworkService.ethernetConnected
+          offline: !NetworkService.ethernetConnected && !NetworkService.wifiConnected
+          signalBars: {
+            if (!NetworkService.wifiConnected) return 0
+            const pct = NetworkService.connectedSignalPercent
+            if (pct >= 65) return 3
+            if (pct >= 35) return 2
+            return 1
+          }
           badgeDot: NetworkService.hasCaptivePortal
           active: ShellState.wifiMenuOpen
           tooltipScreen: barWindow.screen
@@ -1070,12 +1079,14 @@ PanelWindow {
         id: btShell
         itemKey: "bluetooth"
         activeItem: SettingsService.barShowBluetooth
-        padLeft: 2
-        padRight: 2
+        padLeft: 1
+        padRight: 1
 
-        BarIconBtn {
+        StatusIcon {
+          kind: "bluetooth"
           fgColor: barWindow.rightFg
-          iconText: BluetoothService.iconGlyph()
+          btEnabled: BluetoothService.available && BluetoothService.enabled
+          btConnected: BluetoothService.connectedCount > 0
           active: ShellState.bluetoothMenuOpen
           tooltipScreen: barWindow.screen
           tooltipTitle: barWindow.btTooltipTitle()
@@ -1091,12 +1102,13 @@ PanelWindow {
         id: brightnessShell
         itemKey: "brightness"
         activeItem: barWindow.brightnessItemVisible
-        padLeft: 2
-        padRight: 2
+        padLeft: 1
+        padRight: 1
 
-        BarIconBtn {
+        StatusIcon {
+          kind: "brightness"
           fgColor: barWindow.rightFg
-          iconText: BrightnessService.iconGlyph()
+          level: BrightnessService.percent
           active: ShellState.brightnessMenuOpen
           tooltipScreen: barWindow.screen
           tooltipTitle: "Display"
@@ -1120,12 +1132,14 @@ PanelWindow {
         id: audioShell
         itemKey: "audio"
         activeItem: SettingsService.barShowAudio
-        padLeft: 2
-        padRight: 2
+        padLeft: 1
+        padRight: 1
 
-        BarIconBtn {
+        StatusIcon {
+          kind: "volume"
           fgColor: barWindow.rightFg
-          iconText: AudioService.audioIcon()
+          level: AudioService.volumePercent
+          muted: AudioService.muted || !AudioService.hasAudio
           active: ShellState.audioMenuOpen
           tooltipScreen: barWindow.screen
           tooltipTitle: barWindow.audioTooltipTitle()

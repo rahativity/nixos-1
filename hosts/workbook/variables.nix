@@ -126,9 +126,9 @@
       layout = "two-columns"; # "classic" | "column" | "two-columns" | "wide"
       cardBehindBlocks = false;
       styles = {
-        sliders = "thin"; # "bold" | "plain" | "thin" | "wavy"
-        bigTiles = "pill"; # "pill" | "shapes" | "compact" | "outline"
-        tiles = "round"; # "round" | "shapes" | "icons" | "square"
+        sliders = "plain"; # "bold" | "plain" | "thin" | "wavy"
+        bigTiles = "shapes"; # "pill" | "shapes" | "compact" | "outline"
+        tiles = "shapes"; # "round" | "shapes" | "icons" | "square"
         gauges = "tiles"; # "rings" | "bars" | "tiles" | "compact" | "graph" | "dial"
       };
     };

@@ -38,7 +38,7 @@ Item {
     return Math.max(0, Math.min(1, (root.value - root.from) / span))
   }
   readonly property real trackHeight: root.isBold ? 44 : (root.isThin ? 8 : (root.isWavy ? 14 : 34))
-  readonly property real trackRadius: root.isBold ? 14 : (root.isOutside ? root.trackHeight / 2 : 12)
+  readonly property real trackRadius: root.trackHeight / 2
   readonly property int gapWidth: 6
   readonly property int handleWidth: 4
   readonly property int valueColWidth: root.isBold ? 44 : 40
@@ -55,17 +55,6 @@ Item {
   FrameAnimation {
     running: root.isWavy && root.enabled && !root.muted && !Style.reduceMotion && root.visible && root.norm > 0.01
     onTriggered: root._phase = (root._phase + frameTime * 3.8) % (Math.PI * 2)
-  }
-
-  on_PhaseChanged: if (waveCanvas.visible) waveCanvas.requestPaint()
-  onActiveColorChanged: if (waveCanvas.visible) waveCanvas.requestPaint()
-  onMutedChanged: if (waveCanvas.visible) waveCanvas.requestPaint()
-
-  Connections {
-    target: Style
-    function onReduceMotionChanged() {
-      if (waveCanvas.visible) waveCanvas.requestPaint()
-    }
   }
 
   function _setFromX(localX) {
@@ -163,36 +152,54 @@ Item {
         color: root.activeColor
       }
 
-      // Wavy active track (Canvas avoids per-frame Qt.point[] allocation)
-      Canvas {
-        id: waveCanvas
-        visible: root.isWavy && trackHost.activeW > 4
+      // Wavy active track (lazily loaded only when look === "wavy" so capsule/thin sliders allocate zero Canvas RAM)
+      Loader {
+        id: waveCanvasLoader
+        active: root.isWavy
         x: 0
         y: 0
         width: trackHost.activeW
         height: parent.height
-        antialiasing: true
-        onWidthChanged: if (visible) requestPaint()
-        onHeightChanged: if (visible) requestPaint()
-        onVisibleChanged: if (visible) requestPaint()
-        onPaint: {
-          const ctx = getContext("2d")
-          ctx.clearRect(0, 0, width, height)
-          if (width <= 4) return
-          const midY = height / 2
-          const amp = (root.muted || Style.reduceMotion) ? 0 : 4.2
-          const step = 3
-          ctx.beginPath()
-          ctx.lineWidth = 4
-          ctx.lineCap = "round"
-          ctx.lineJoin = "round"
-          ctx.strokeStyle = String(root.activeColor)
-          ctx.moveTo(0, midY + Math.sin(-root._phase) * amp)
-          for (let px = step; px < width; px += step) {
-            ctx.lineTo(px, midY + Math.sin(px * 0.24 - root._phase) * amp)
+
+        sourceComponent: Canvas {
+          id: waveCanvas
+          visible: root.isWavy && trackHost.activeW > 4
+          anchors.fill: parent
+          antialiasing: true
+          onWidthChanged: if (visible) requestPaint()
+          onHeightChanged: if (visible) requestPaint()
+          onVisibleChanged: if (visible) requestPaint()
+
+          Connections {
+            target: root
+            function on_PhaseChanged() { if (waveCanvas.visible) waveCanvas.requestPaint() }
+            function onActiveColorChanged() { if (waveCanvas.visible) waveCanvas.requestPaint() }
+            function onMutedChanged() { if (waveCanvas.visible) waveCanvas.requestPaint() }
           }
-          ctx.lineTo(width, midY + Math.sin(width * 0.24 - root._phase) * amp)
-          ctx.stroke()
+
+          Connections {
+            target: Style
+            function onReduceMotionChanged() { if (waveCanvas.visible) waveCanvas.requestPaint() }
+          }
+          onPaint: {
+            const ctx = getContext("2d")
+            ctx.clearRect(0, 0, width, height)
+            if (width <= 4) return
+            const midY = height / 2
+            const amp = (root.muted || Style.reduceMotion) ? 0 : 4.2
+            const step = 3
+            ctx.beginPath()
+            ctx.lineWidth = 4
+            ctx.lineCap = "round"
+            ctx.lineJoin = "round"
+            ctx.strokeStyle = String(root.activeColor)
+            ctx.moveTo(0, midY + Math.sin(-root._phase) * amp)
+            for (let px = step; px < width; px += step) {
+              ctx.lineTo(px, midY + Math.sin(px * 0.24 - root._phase) * amp)
+            }
+            ctx.lineTo(width, midY + Math.sin(width * 0.24 - root._phase) * amp)
+            ctx.stroke()
+          }
         }
       }
 
@@ -297,7 +304,7 @@ Item {
       anchors.verticalCenter: parent.verticalCenter
       width: root.footWidth
       height: root.isBold ? 44 : 34
-      radius: root.isOutside ? height / 2 : (root.isBold ? 14 : 11)
+      radius: height / 2
       color: footMouse.containsMouse
         ? Theme.applyAlpha(Theme.fgSurface, 0.2)
         : Theme.applyAlpha(Theme.fgSurface, 0.12)
