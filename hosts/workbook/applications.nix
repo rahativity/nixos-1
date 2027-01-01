@@ -19,6 +19,7 @@
     kdePackages.krdc
     kdePackages.okular
     libreoffice
+    t3code
     telegram-desktop
   ];
 }
