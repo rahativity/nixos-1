@@ -373,7 +373,7 @@ PanelWindow {
         Rectangle {
           id: launcherBtn
           anchors.verticalCenter: parent.verticalCenter
-          implicitWidth: 20
+          implicitWidth: 24
           implicitHeight: Style.barHeight
           radius: Style.radiusSm
           color: "transparent"
@@ -384,7 +384,7 @@ PanelWindow {
             textFormat: Text.PlainText
             color: barWindow.launcherFg
             font.family: Style.monoFamily
-            font.pixelSize: Style.barIconSize + 2
+            font.pixelSize: Style.barIconSize + 6
             font.weight: Font.Normal
 
             Behavior on color {
