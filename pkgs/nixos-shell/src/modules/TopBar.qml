@@ -379,11 +379,11 @@ PanelWindow {
 
           Text {
             anchors.centerIn: parent
-            text: "\uf313"
+            text: "\uDB80\uDC2B"
             textFormat: Text.PlainText
             color: barWindow.launcherFg
             font.family: Style.monoFamily
-            font.pixelSize: Style.barIconSize
+            font.pixelSize: Style.barIconSize + 2
             font.weight: Font.Normal
 
             Behavior on color {
