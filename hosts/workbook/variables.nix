@@ -164,7 +164,7 @@
   hyprRounding = 10;
 
   # ── Services ────────────────────────────────────────────────────────────────
-  hotspotEnable = false;
+  hotspotEnable = true;
   opensshEnable = false;
   cloudflareWarpEnable = false;
   dockerEnable = false;
