@@ -56,7 +56,7 @@ Rectangle {
   Rectangle {
     anchors.centerIn: parent
     width: parent.width
-    height: Math.min(24, Style.barHeight - 4)
+    height: Math.min(22, Style.barHeight - 6)
     radius: height / 2
     color: root.active
       ? Theme.applyAlpha(root.fgColor, 0.16)
@@ -81,8 +81,8 @@ Rectangle {
     Item {
       id: iconBox
       anchors.verticalCenter: parent.verticalCenter
-      width: 17
-      height: 17
+      width: 14
+      height: 14
 
       Loader {
         anchors.fill: parent
@@ -103,11 +103,11 @@ Rectangle {
         anchors.right: parent.right
         anchors.topMargin: -1
         anchors.rightMargin: -1
-        width: 7
-        height: 7
-        radius: 3.5
+        width: 6
+        height: 6
+        radius: 3
         color: root.accentColor
-        border.width: 1.5
+        border.width: 1.2
         border.color: root.badgeBorderColor
 
         SequentialAnimation {

@@ -593,7 +593,10 @@ FloatingWindow {
         // Minimal single-row header: underline tabs + borderless search + icon actions
         RowLayout {
           Layout.fillWidth: true
+          Layout.fillHeight: false
+          Layout.minimumHeight: 40
           Layout.preferredHeight: 40
+          Layout.maximumHeight: 40
           spacing: Style.space3
 
           // Underline tab: Browse
@@ -871,6 +874,7 @@ FloatingWindow {
         // Transient status / error line (only shown when non-empty)
         RowLayout {
           Layout.fillWidth: true
+          Layout.fillHeight: false
           visible: root.localNotice !== ""
             || (!root.isDownloadedTab && (WallhavenService.errorMessage !== "" || WallhavenService.statusMessage !== ""))
             || (root.isDownloadedTab && WallpaperService.statusMessage !== "")
@@ -1101,6 +1105,7 @@ FloatingWindow {
         // Concise footer
         RowLayout {
           Layout.fillWidth: true
+          Layout.fillHeight: false
           spacing: Style.space2
 
           Text {

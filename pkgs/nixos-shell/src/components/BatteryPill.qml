@@ -37,7 +37,7 @@ Rectangle {
   readonly property color textOverTrack: batBtn.lowBattery ? Theme.error : batBtn.fgColor
 
   anchors.verticalCenter: parent ? parent.verticalCenter : undefined
-  implicitWidth: hasBat ? (batGlyph.width + 10) : 24
+  implicitWidth: hasBat ? (batGlyph.width + 8) : 22
   implicitHeight: Style.barHeight
   radius: Style.radiusFull
   color: "transparent"
@@ -45,7 +45,7 @@ Rectangle {
   Rectangle {
     anchors.centerIn: parent
     width: parent.width
-    height: Math.min(24, Style.barHeight - 4)
+    height: Math.min(22, Style.barHeight - 6)
     radius: height / 2
     color: batBtn.active
       ? Theme.applyAlpha(batBtn.fgColor, 0.16)
@@ -80,11 +80,11 @@ Rectangle {
 
     Rectangle {
       id: batBody
-      width: batBtn.charging ? 34 : 30
-      height: 15
-      radius: 5
+      width: batBtn.charging ? 30 : 26
+      height: 13
+      radius: 4
       color: batBtn.trackColor
-      border.width: 1.2
+      border.width: 1.1
       border.color: batBtn.borderColor
       anchors.verticalCenter: parent.verticalCenter
       clip: true
@@ -107,7 +107,7 @@ Rectangle {
           visible: batBtn.charging
           anchors.verticalCenter: parent.verticalCenter
           text: "bolt"
-          iconSize: 10
+          iconSize: 9
           fill: 1
           color: batBtn.textOverTrack
         }
@@ -118,7 +118,7 @@ Rectangle {
           textFormat: Text.PlainText
           color: batBtn.textOverTrack
           font.family: Style.fontFamily
-          font.pixelSize: 10
+          font.pixelSize: 9
           font.weight: Font.Bold
           font.features: Style.tabularNums
         }
@@ -167,7 +167,7 @@ Rectangle {
             visible: batBtn.charging
             anchors.verticalCenter: parent.verticalCenter
             text: "bolt"
-            iconSize: 10
+            iconSize: 9
             fill: 1
             color: batBtn.textOverFill
           }
@@ -178,7 +178,7 @@ Rectangle {
             textFormat: Text.PlainText
             color: batBtn.textOverFill
             font.family: Style.fontFamily
-            font.pixelSize: 10
+            font.pixelSize: 9
             font.weight: Font.Bold
             font.features: Style.tabularNums
           }
@@ -189,7 +189,7 @@ Rectangle {
     // Rounded battery terminal nub
     Rectangle {
       width: 2
-      height: 6
+      height: 5
       radius: 1
       color: batBtn.borderColor
       anchors.verticalCenter: parent.verticalCenter
