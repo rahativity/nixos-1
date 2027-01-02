@@ -30,6 +30,17 @@ in {
         "browser.tabs.unloadOnLowMemory" = true;
         "browser.cache.memory.capacity" = 131072; # 128 MiB cap
         "browser.sessionhistory.max_total_viewers" = 2;
+        # Disable Ctrl+T / URL bar history, top sites, and trending suggestions
+        "browser.urlbar.suggest.topsites" = false;
+        "browser.urlbar.suggest.history" = false;
+        "browser.urlbar.suggest.recentsearches" = false;
+        "browser.urlbar.suggest.trending" = false;
+        "browser.urlbar.suggest.quicksuggest.nonsponsored" = false;
+        "browser.urlbar.suggest.quicksuggest.sponsored" = false;
+        "browser.urlbar.quicksuggest.enabled" = false;
+        "browser.urlbar.showSearchSuggestionsFirst" = false;
+        "browser.newtabpage.activity-stream.feeds.topsites" = false;
+        "browser.newtabpage.activity-stream.showSponsoredTopSites" = false;
       };
       userChrome = chromeCss;
       userContent = contentCss;
